@@ -188,6 +188,8 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 </table>
 <p>The ball statement of Theorem 2 is an exact equality for one weight, a quadratic \(L_A\) and one step; there the computed ratio differs from 1 by rounding only (at most 5.23e-13). Identity (H1) in the Gaussian case was checked by finite differences at 43,069 points, with largest relative gap 2.68e-08. A direct simulation of the noisy training with 200,000 runs agreed with the formulas of Proposition 3a within sampling error (mean of the weight 0.19402 against 0.19520; variance 0.23562 against 0.23569). The script and its printed output: <a href="relearning-limit-check.py">relearning-limit-check.py</a>, <a href="relearning-limit-check-output.txt">relearning-limit-check-output.txt</a>.</p>
 
+<p><strong>Adversarial search.</strong> A separate AI tester, asked only to break the inequalities, ran about 22.9 million checks of (2) and (2'), 53 million of (1) and 61 million of (4) in the Gaussian case, with up to 30 weights and learning rates up to the limit \(2/b\). Every case with a ratio at or near 1 was recomputed in exact rational or 60-digit arithmetic. It found no violation. The only cases with ratio exactly 1 were one-step cases, where (2) is an equality.</p>
+
 <h2>8. What is known and what is new</h2>
 
 <p>Known:</p>
