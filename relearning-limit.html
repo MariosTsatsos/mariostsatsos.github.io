@@ -51,7 +51,33 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 <p class="meta">Marios Tsatsos · 27 November 2026 · Working note, version 2, not peer reviewed</p>
 
 <div class="box">
-<p><strong>In one paragraph.</strong> A lab tries to remove a capability from a model (unlearning) and releases the model's weights. An attacker trains the model a little more (fine-tuning) to bring the capability back. This note proves that the attacker needs a minimum amount of training. The minimum is set by two quantities: how fast the error on a test of the capability changes when the weights move, and how far the attacker's own training error can fall. With noise in the training, the second quantity is the dissipation: the drop in relative entropy to the equilibrium of the attacker's training.</p>
+<p><strong>Summary.</strong> A lab removes a capability from an AI model such as a neural network (this is called unlearning) and releases the model's weights, the numbers that define the model. An attacker trains the released model further to bring the capability back. This note proves a lower limit on the number of training steps that one kind of attack needs.</p>
+
+<p><strong>The result.</strong> Suppose the attacker uses plain gradient descent on all of the attacker's data: every step subtracts from each weight the learning rate times the slope of the attacker's training error (the model's error on the attacker's data) with respect to that weight. Suppose the learning rate is fixed and at most \(1/b\), where \(b\) bounds how fast that slope can change as the weights move (Section 3 has the exact conditions). Then the attack needs at least</p>
+\[ N \;=\; \frac{(\text{fall needed in the capability error})^2}{2 \times \text{learning rate} \times \text{sensitivity}^2 \times \text{attacker's gain}} \quad \text{steps.} \]
+<ul>
+<li><strong>Capability error</strong> (the capability loss \(L_F\) of the note): the model's error on a test of the removed capability, as a smooth score and not a count of wrong answers. The fall needed is how far it must drop from its value at release for the capability to be back.</li>
+<li><strong>Attacker's gain</strong> (\(\Delta_A\) in the note): how much the attacker's training error falls during the attack, from release until the capability is back.</li>
+<li><strong>Sensitivity</strong> (\(G\) in the note): the most that the capability error can change per unit of straight-line distance moved by the weights, at any point the weights pass through during the attack, including the straight line of each step. With sensitivity 3, a step of the attack that moves the weights a distance 0.1 changes the capability error by at most 0.3.</li>
+</ul>
+</div>
+
+<div class="box">
+<p><strong>Why it holds.</strong> In each step, the square of the distance the weights move is at most 2 × learning rate × the fall of the attacker's training error in that step. The capability error changes by at most sensitivity × the distance the weights move. Adding up the steps, with one standard inequality for sums, gives \(N\) (inequality (3) in Section 3).</p>
+
+<p><strong>With noise.</strong> Section 4 gives a related limit for training with added random noise, under the conditions stated there. It is a lower limit on the training time, for training in which the weights change continuously in time, not on a number of steps. The fall in the capability error and the sensitivity are averages over many runs of the attack. The noise level (\(T\) in the note) times the dissipation takes the place of the attacker's gain. The dissipation is the fall, during the attack, of the relative entropy between the distribution of the weights over many runs and the distribution that the attacker's noisy training leaves unchanged. Relative entropy is a number that measures how far one probability distribution is from another. If all runs start from the same released weights, the limit applies only from a later time, not from the start (Remark 3b).</p>
+
+<p><strong>Not covered.</strong></p>
+<ul>
+<li>Adam, a widely used training rule, and training on random subsets of the data. For Adam the first inequality under "Why it holds" is false. The distance a weight moves in an Adam step depends on the learning rate and on how the recent slopes compare with one another, not on how large they are.</li>
+<li>A value of \(N\) before the attack. The sensitivity and the attacker's gain in \(N\) are measured during the attack. Section 5 has a weaker limit that needs no such measurement.</li>
+<li>Equivalent weights. Different sets of weights can give a model that behaves in exactly the same way, and \(N\) can be different for them.</li>
+<li>Long attacks. There \(N\) can be far below the actual number of steps (example in Section 6).</li>
+</ul>
+
+<p><strong>Status.</strong> The proofs were checked by AI models acting as referees, and the inequalities by numerical tests on small artificial examples with at most 30 weights (Section 7). No human expert has reviewed the note. Nothing has been tested on a neural network.</p>
+
+<p><strong>Next.</strong> A limit for Adam, which has to take a different form. A limit that is the same for equivalent sets of weights. A test of whether \(N\) is close to the number of steps that attacks on real networks need.</p>
 </div>
 
 <h2>1. Setting and notation</h2>
