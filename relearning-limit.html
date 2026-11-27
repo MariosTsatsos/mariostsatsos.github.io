@@ -65,7 +65,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 
 <h2>2. Result 1: training without noise, continuous time</h2>
 
-<p>Assume \(L_A\) and \(L_F\) are continuously differentiable and \(\nabla L_A\) is locally Lipschitz. Let \(w(t)\), \(0 \le t \le \tau\), solve</p>
+<p>Assume \(L_A\) and \(L_F\) are continuously differentiable, \(\nabla L_A\) is locally Lipschitz, and \(L_A\) is bounded below (this guarantees that the solution below exists for all times). Let \(w(t)\), \(0 \le t \le \tau\), solve</p>
 \[ \frac{dw}{dt} = -\eta\,\nabla L_A(w), \qquad w(0) = w_u . \]
 <p>Define</p>
 <ul>
@@ -92,6 +92,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 
 <p>Assume \(L_F\) is continuously differentiable, and \(L_A\) is differentiable with a \(b\)-Lipschitz gradient: \(|\nabla L_A(x) - \nabla L_A(y)| \le b\,|x - y|\) for all \(x, y\). Let \(0 &lt; \eta &lt; 2/b\) and</p>
 \[ w_{k+1} = w_k - \eta\,\nabla L_A(w_k), \qquad w_0 = w_u . \]
+<p>It is enough that the Lipschitz condition holds along each straight segment from \(w_k\) to \(w_{k+1}\).</p>
 <p>After \(n\) steps define \(\Delta_F = L_F(w_0) - L_F(w_n)\), \(\Delta_A = L_A(w_0) - L_A(w_n)\), and let \(G\) be the maximum of \(|\nabla L_F|\) over the straight segments joining \(w_k\) to \(w_{k+1}\), \(k = 0, \dots, n-1\).</p>
 <div class="box">
 <p>Then \(\Delta_A \ge 0\) and</p>
@@ -113,12 +114,13 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 \[ dw = -\eta\,\nabla L_A(w)\,dt + \sqrt{2\,\eta\,T}\;dB_t , \]
 <p>where \(B_t\) is standard Brownian motion. Let \(p_t\) be the probability density of \(w(t)\), and let</p>
 \[ p_A(w) = \frac{1}{Z}\,e^{-L_A(w)/T} \]
-<p>be the equilibrium density of this training, assumed normalisable (\(Z\) finite). Assume \(p_t\) is smooth and positive and decays fast enough that the integrations by parts below have no boundary terms and all integrals are finite.</p>
+<p>be the equilibrium density of this training, assumed normalisable (\(Z\) finite). Assume \(L_A\) is twice and \(L_F\) once continuously differentiable. Assume the starting density \(p_0\) is smooth and positive with \(\mathrm{KL}(p_0\,\|\,p_A)\) finite, and that \(p_t\) decays fast enough that the integrations by parts below have no boundary terms and all integrals are finite.</p>
+<p>Two points about what this result covers. First, it is a statement about averages over a distribution of released weights and over the noise, not about one training run. Second, for one fixed set of released weights the starting distribution is a single point and its relative entropy is infinite; the result then applies from any later time \(t_0 &gt; 0\), once the noise has spread the distribution.</p>
 <p>The relative entropy of \(p\) with respect to \(q\) is \(\mathrm{KL}(p\,\|\,q) = \int p \ln\frac{p}{q}\,dw\). It is zero when the two distributions are equal and positive otherwise. Define</p>
 <ul>
 <li>\(\Delta_F = \mathbb{E}_{p_0}[L_F] - \mathbb{E}_{p_\tau}[L_F]\): the average capability loss recovered,</li>
 <li>\(\Sigma = \mathrm{KL}(p_0\,\|\,p_A) - \mathrm{KL}(p_\tau\,\|\,p_A)\): the dissipation, that is, the drop in relative entropy to the attacker's equilibrium,</li>
-<li>\(G^2 = \max_{0 \le t \le \tau} \mathbb{E}_{p_t}\!\left[|\nabla L_F|^2\right]\): the mean squared sensitivity.</li>
+<li>\(G^2 = \sup_{0 \le t \le \tau} \mathbb{E}_{p_t}\!\left[|\nabla L_F|^2\right]\), assumed finite: the mean squared sensitivity.</li>
 </ul>
 <div class="box">
 <p>Then \(\Sigma \ge 0\) and</p>
@@ -134,17 +136,17 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 <p><strong>Remark 1 (the dissipation).</strong> Step (ii) is the classical statement that, for a system relaxing to equilibrium, the entropy produced equals the drop in relative entropy to the equilibrium distribution; see [3] for a general form. \(\Sigma\) is this dissipation, with the attacker's equilibrium as the target. Since relative entropy is never negative, \(\Sigma \le \mathrm{KL}(p_0\,\|\,p_A)\): the relative entropy at the start of the attack is the most the attacker can dissipate.</p>
 <p><strong>Remark 2 (link to Result 1).</strong> With the entropy \(S(p) = -\int p \ln p\,dw\) and the free energy \(F(p) = \mathbb{E}_p[L_A] - T\,S(p)\), one has \(T\,\mathrm{KL}(p\,\|\,p_A) = F(p) - F(p_A)\). So</p>
 \[ T\,\Sigma = \Big(\mathbb{E}_{p_0}[L_A] - \mathbb{E}_{p_\tau}[L_A]\Big) - T\,\Big(S(p_0) - S(p_\tau)\Big) . \]
-<p>The first bracket is the fall in the attacker's average training loss. Formally, as \(T\) goes to zero with narrow weight distributions, the second term vanishes and (4) becomes (1).</p>
+<p>The first bracket is the fall in the attacker's average training loss (with noise it can be negative). Formally, as \(T\) goes to zero with narrow weight distributions, the second term vanishes and (4) becomes (1).</p>
 
 <h2>5. Two consequences</h2>
 
-<p><strong>A. Attack with retained data.</strong> Let the attacker train on the retained data (the data the model was meant to keep), at the same noise level and with the same weight decay as the retraining that defines \(p_R\) below. Then \(p_A\) is \(p_R\), the weight distribution of a model retrained without the forgotten data, and by Remark 1</p>
+<p><strong>A. Attack with retained data.</strong> Let \(L_R\) be the training loss on the retained data (the data the model was meant to keep), weight decay included, and let \(p_R = e^{-L_R/T}/Z\). This is the weight distribution of a model retrained without the forgotten data, when that retraining is the same noisy training run to equilibrium. If the attacker trains on the retained data with the same loss and the same noise level \(T\), then \(p_A = p_R\), and by Remark 1</p>
 \[ \Delta_F^{\,2} \;\le\; \eta\,T\,\tau\,G^2\,\mathrm{KL}(p_u\,\|\,p_R) , \]
-<p>where \(p_u\) is the weight distribution of the released model. \(\mathrm{KL}(p_u\,\|\,p_R)\) is a standard measure of how incomplete the unlearning is. If unlearning is complete (\(p_u = p_R\)), then \(\Delta_F = 0\) for every \(\tau\).</p>
+<p>where \(p_u\) is the weight distribution of the released model. \(\mathrm{KL}(p_u\,\|\,p_R)\) is a measure of how incomplete the unlearning is. If unlearning is complete (\(p_u = p_R\)), then \(\Delta_F = 0\) for every \(\tau\).</p>
 
 <p><strong>B. Minimum number of steps.</strong> Suppose "the capability is back" means that the capability loss has fallen by \(\Delta_F\). By (3), an attacker using gradient descent with \(\eta \le 1/b\) needs at least</p>
 \[ N = \frac{\Delta_F^{\,2}}{2\,\eta\,G^2\,\Delta_A} \]
-<p>steps. Here \(\Delta_A\) is at most the released model's loss on the attacker's data minus the lowest value that loss can reach.</p>
+<p>steps. Here \(\Delta_A\) is at most the released model's loss on the attacker's data minus the infimum of that loss. \(N\) is a guarantee only if \(G\) is replaced by an upper bound on the sensitivity over the whole path of the attack.</p>
 
 <h2>6. An example in which the limit is approached</h2>
 
@@ -158,7 +160,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 
 <p>Known:</p>
 <ul>
-<li>Result 1 with the weights themselves in place of \(L_F\) is the inequality "training time is at least the squared distance moved by the weights divided by the drop in training loss" of Seroussi, Alemi, Helias and Ringel [1]. They also give the version with noise, in terms of the Wasserstein-2 distance between weight distributions and the entropy production.</li>
+<li>Result 1 with \(L_F(w) = u \cdot w\), where \(u\) is the unit vector along \(w(0) - w(\tau)\) (so that \(G = 1\)), gives \(\tau \ge |w(\tau) - w(0)|^2 / (\eta\,\Delta_A)\). For \(\eta = 1\) this is the inequality "training time is at least the squared distance moved by the weights divided by the drop in training loss" of Seroussi, Alemi, Helias and Ringel [1], who also give a version with noise in terms of the Wasserstein-2 distance between weight distributions and the entropy production. Steps (i) and (iii) of the proof alone give that inequality; step (ii) is what is added here.</li>
 <li>Limits on how fast the average of an observable can change, in terms of a thermodynamic cost, exist in stochastic thermodynamics, for example Ito and Dechant [2].</li>
 <li>The identity "entropy produced equals the drop in relative entropy to equilibrium" is classical. A general form is in Kolchinsky and Wolpert [3].</li>
 </ul>
@@ -172,6 +174,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 <li>The limits become loose for long attacks (Section 6).</li>
 <li>Result 3 assumes constant noise that is the same in every direction, and enough regularity for the integrations by parts.</li>
 <li>Rewriting the same model with different weights changes \(\eta\), \(G\) and distances [4].</li>
+<li>\(\Delta_A\), \(\Sigma\) and \(G\) are measured along the attack, so (1) to (4) are not guarantees in advance. They hold for a fixed attack loss, a fixed learning rate and a fixed noise level.</li>
 <li>Checked by hand. Not checked numerically.</li>
 </ul>
 
