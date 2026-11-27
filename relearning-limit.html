@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A limit on what a relearning attack can recover | Marios Tsatsos</title>
+<meta name="description" content="Working note: a lower limit on the number of training steps an attacker needs to bring back a capability removed from a model by unlearning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;--bg2:#111;--border:#222;
+  --text:#c8c8c8;--dim:#777;--bright:#eee;
+  --green:#00ff88;--cyan:#00d4ff;
+  --mono:'JetBrains Mono',monospace;--space:'Space Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.c{max-width:820px;margin:0 auto;padding:3rem clamp(1.25rem,5vw,3rem) 5rem}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.home{font-family:var(--space);font-size:.85rem;font-weight:700;color:var(--green);letter-spacing:.05em}
+h1{font-family:var(--space);font-size:clamp(1.5rem,3.5vw,2.1rem);line-height:1.25;color:var(--bright);margin:2rem 0 .75rem}
+h2{font-family:var(--space);font-size:1.15rem;color:var(--bright);margin:2.75rem 0 .9rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+p{margin:.9rem 0}
+ul,ol{margin:.9rem 0 .9rem 1.5rem}li{margin:.4rem 0}
+.meta{color:var(--dim);font-size:.85rem}
+.box{border:1px solid var(--border);border-left:3px solid var(--green);background:var(--bg2);padding:1rem 1.25rem;margin:1.25rem 0}
+.proof{border-left:1px solid var(--border);padding-left:1.1rem;margin:1.1rem 0}
+.qed{color:var(--dim)}
+strong{color:var(--bright);font-weight:600}
+mjx-container{color:var(--bright)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
+</style>
+</head>
+<body>
+<div class="c">
+
+<a class="home" href="/">mtsatsos.com</a>
+
+<h1>A limit on what a relearning attack can recover</h1>
+<p class="meta">Marios Tsatsos · 27 November 2026 · Working note, not peer reviewed</p>
+
+<div class="box">
+<p><strong>In one paragraph.</strong> A lab tries to remove a capability from a model (unlearning) and releases the model's weights. An attacker trains the model a little more (fine-tuning) to bring the capability back. This note proves that the attacker needs a minimum amount of training. The minimum is set by two quantities: how fast the error on a test of the capability changes when the weights move, and how far the attacker's own training error can fall. With noise in the training, the second quantity is the dissipation: the drop in relative entropy to the equilibrium of the attacker's training.</p>
+</div>
+
+<h2>1. Setting</h2>
+
+<p>A model is defined by its weights \(w\), a vector in \(\mathbb{R}^d\). The released weights are \(w_u\). The attacker trains the released model further on data of the attacker's choice.</p>
+<ul>
+<li>\(L_A(w)\): the attacker's training loss, that is, the model's error on the attacker's data.</li>
+<li>\(L_F(w)\): the capability loss, that is, the model's error on a test of the removed capability. The capability is back when \(L_F\) is low again.</li>
+<li>\(\eta &gt; 0\): the learning rate, the size of each training step.</li>
+<li>\(T \ge 0\): the noise level of the training.</li>
+<li>\(|x|\) is the Euclidean length of a vector, and \(\nabla\) is the gradient with respect to \(w\).</li>
+</ul>
+<p>Question: how much can the attack lower \(L_F\)?</p>
+
+<h2>2. Result 1: training without noise, continuous time</h2>
+
+<p>Assume \(L_A\) and \(L_F\) are continuously differentiable and \(\nabla L_A\) is locally Lipschitz. Let \(w(t)\), \(0 \le t \le \tau\), solve</p>
+\[ \frac{dw}{dt} = -\eta\,\nabla L_A(w), \qquad w(0) = w_u . \]
+<p>Define</p>
+<ul>
+<li>\(\Delta_F = L_F(w(0)) - L_F(w(\tau))\): the capability loss recovered,</li>
+<li>\(\Delta_A = L_A(w(0)) - L_A(w(\tau))\): the fall in the attacker's training loss,</li>
+<li>\(G = \max_{0 \le t \le \tau} |\nabla L_F(w(t))|\): the sensitivity.</li>
+</ul>
+<div class="box">
+<p>Then \(\Delta_A \ge 0\) and</p>
+\[ \Delta_F^{\,2} \;\le\; \eta\,\tau\,G^2\,\Delta_A . \tag{1} \]
+</div>
+<div class="proof">
+<p><strong>Proof.</strong></p>
+<p>(i) Along the solution, \(\frac{d}{dt}L_A(w(t)) = \nabla L_A \cdot \frac{dw}{dt} = -\frac{1}{\eta}\left|\frac{dw}{dt}\right|^2\). Integrating from \(0\) to \(\tau\) gives \(\int_0^\tau \left|\frac{dw}{dt}\right|^2 dt = \eta\,\Delta_A\). Hence \(\Delta_A \ge 0\).</p>
+<p>(ii) \(\Delta_F = -\int_0^\tau \nabla L_F(w(t)) \cdot \frac{dw}{dt}\,dt\), so \(|\Delta_F| \le G \int_0^\tau \left|\frac{dw}{dt}\right| dt\).</p>
+<p>(iii) By the Cauchy-Schwarz inequality, \(\int_0^\tau \left|\frac{dw}{dt}\right| dt \le \sqrt{\tau \int_0^\tau \left|\frac{dw}{dt}\right|^2 dt} = \sqrt{\tau\,\eta\,\Delta_A}\).</p>
+<p>Combining (ii) and (iii) and squaring gives (1). <span class="qed">End of proof.</span></p>
+</div>
+<p><strong>What it says.</strong> To lower the capability loss by \(\Delta_F &gt; 0\), the attack must last at least</p>
+\[ \tau \;\ge\; \frac{\Delta_F^{\,2}}{\eta\,G^2\,\Delta_A} . \]
+<p>If \(\nabla L_A(w_u) = 0\), the weights do not move and \(\Delta_F = 0\). An attack whose training loss cannot fall recovers nothing.</p>
+
+<h2>3. Result 2: training without noise, in steps (gradient descent)</h2>
+
+<p>Assume \(L_F\) is continuously differentiable, and \(L_A\) is differentiable with a \(b\)-Lipschitz gradient: \(|\nabla L_A(x) - \nabla L_A(y)| \le b\,|x - y|\) for all \(x, y\). Let \(0 &lt; \eta &lt; 2/b\) and</p>
+\[ w_{k+1} = w_k - \eta\,\nabla L_A(w_k), \qquad w_0 = w_u . \]
+<p>After \(n\) steps define \(\Delta_F = L_F(w_0) - L_F(w_n)\), \(\Delta_A = L_A(w_0) - L_A(w_n)\), and let \(G\) be the maximum of \(|\nabla L_F|\) over the straight segments joining \(w_k\) to \(w_{k+1}\), \(k = 0, \dots, n-1\).</p>
+<div class="box">
+<p>Then \(\Delta_A \ge 0\) and</p>
+\[ \Delta_F^{\,2} \;\le\; \frac{\eta\,n\,G^2\,\Delta_A}{1 - \eta b/2} . \tag{2} \]
+<p>For \(\eta \le 1/b\) this gives \(\Delta_F^{\,2} \le 2\,\eta\,n\,G^2\,\Delta_A\), so the number of steps satisfies</p>
+\[ n \;\ge\; \frac{\Delta_F^{\,2}}{2\,\eta\,G^2\,\Delta_A} . \tag{3} \]
+</div>
+<div class="proof">
+<p><strong>Proof.</strong> Write \(g_k = \nabla L_A(w_k)\).</p>
+<p>(i) A \(b\)-Lipschitz gradient implies \(L_A(y) \le L_A(x) + \nabla L_A(x)\cdot(y-x) + \frac{b}{2}|y-x|^2\). With \(x = w_k\) and \(y = w_{k+1}\): \(L_A(w_{k+1}) \le L_A(w_k) - \eta\left(1 - \frac{\eta b}{2}\right)|g_k|^2\). Summing over \(k\): \(\sum_{k=0}^{n-1} |g_k|^2 \le \frac{\Delta_A}{\eta\,(1 - \eta b/2)}\). Hence \(\Delta_A \ge 0\).</p>
+<p>(ii) By the mean value inequality on each segment, \(|L_F(w_{k+1}) - L_F(w_k)| \le G\,|w_{k+1} - w_k| = G\,\eta\,|g_k|\). So \(|\Delta_F| \le G\,\eta \sum_{k=0}^{n-1} |g_k|\).</p>
+<p>(iii) By the Cauchy-Schwarz inequality, \(\sum_{k=0}^{n-1} |g_k| \le \sqrt{n \sum_{k=0}^{n-1} |g_k|^2}\).</p>
+<p>Combining: \(|\Delta_F| \le G\,\eta \sqrt{\frac{n\,\Delta_A}{\eta\,(1 - \eta b/2)}} = G \sqrt{\frac{\eta\,n\,\Delta_A}{1 - \eta b/2}}\). Squaring gives (2). For \(\eta \le 1/b\) we have \(1 - \eta b/2 \ge 1/2\), which gives (3). <span class="qed">End of proof.</span></p>
+</div>
+
+<h2>4. Result 3: training with noise</h2>
+
+<p>Let \(T &gt; 0\) and let the attack be the diffusion</p>
+\[ dw = -\eta\,\nabla L_A(w)\,dt + \sqrt{2\,\eta\,T}\;dB_t , \]
+<p>where \(B_t\) is standard Brownian motion. Let \(p_t\) be the probability density of \(w(t)\), and let</p>
+\[ p_A(w) = \frac{1}{Z}\,e^{-L_A(w)/T} \]
+<p>be the equilibrium density of this training, assumed normalisable (\(Z\) finite). Assume \(p_t\) is smooth and positive and decays fast enough that the integrations by parts below have no boundary terms and all integrals are finite.</p>
+<p>The relative entropy of \(p\) with respect to \(q\) is \(\mathrm{KL}(p\,\|\,q) = \int p \ln\frac{p}{q}\,dw\). It is zero when the two distributions are equal and positive otherwise. Define</p>
+<ul>
+<li>\(\Delta_F = \mathbb{E}_{p_0}[L_F] - \mathbb{E}_{p_\tau}[L_F]\): the average capability loss recovered,</li>
+<li>\(\Sigma = \mathrm{KL}(p_0\,\|\,p_A) - \mathrm{KL}(p_\tau\,\|\,p_A)\): the dissipation, that is, the drop in relative entropy to the attacker's equilibrium,</li>
+<li>\(G^2 = \max_{0 \le t \le \tau} \mathbb{E}_{p_t}\!\left[|\nabla L_F|^2\right]\): the mean squared sensitivity.</li>
+</ul>
+<div class="box">
+<p>Then \(\Sigma \ge 0\) and</p>
+\[ \Delta_F^{\,2} \;\le\; \eta\,T\,\tau\,G^2\,\Sigma . \tag{4} \]
+</div>
+<div class="proof">
+<p><strong>Proof.</strong></p>
+<p>(i) The density obeys the Fokker-Planck equation \(\partial_t p = \nabla\cdot(\eta\,p\,\nabla L_A) + \eta T\,\nabla^2 p = -\nabla\cdot(p\,v)\), with the velocity field \(v = -\eta\,\nabla L_A - \eta T\,\nabla \ln p = -\eta T\,\nabla \ln\frac{p}{p_A}\).</p>
+<p>(ii) \(\frac{d}{dt}\mathrm{KL}(p_t\,\|\,p_A) = \int (\partial_t p)\,\ln\frac{p}{p_A}\,dw\); the remaining term is \(\frac{d}{dt}\int p\,dw = 0\). Integrating by parts, this equals \(\int p\,v\cdot\nabla\ln\frac{p}{p_A}\,dw = -\frac{1}{\eta T}\int p\,|v|^2\,dw\). Integrating over time: \(\int_0^\tau\!\!\int p\,|v|^2\,dw\,dt = \eta\,T\,\Sigma\). Hence \(\Sigma \ge 0\).</p>
+<p>(iii) \(\frac{d}{dt}\mathbb{E}_{p_t}[L_F] = \int L_F\,\partial_t p\,dw = \int p\,v\cdot\nabla L_F\,dw\). By the Cauchy-Schwarz inequality, \(\left|\frac{d}{dt}\mathbb{E}_{p_t}[L_F]\right| \le \sqrt{\int p\,|\nabla L_F|^2\,dw}\;\sqrt{\int p\,|v|^2\,dw} \le G\,\sqrt{\int p\,|v|^2\,dw}\).</p>
+<p>(iv) Integrating over time and using the Cauchy-Schwarz inequality in \(t\): \(|\Delta_F| \le G \int_0^\tau \sqrt{\int p\,|v|^2\,dw}\;dt \le G\,\sqrt{\tau \int_0^\tau\!\!\int p\,|v|^2\,dw\,dt} = G\,\sqrt{\tau\,\eta\,T\,\Sigma}\). Squaring gives (4). <span class="qed">End of proof.</span></p>
+</div>
+<p><strong>Remark 1 (the dissipation).</strong> Step (ii) is the classical statement that, for a system relaxing to equilibrium, the entropy produced equals the drop in relative entropy to the equilibrium distribution; see [3] for a general form. \(\Sigma\) is this dissipation, with the attacker's equilibrium as the target. Since relative entropy is never negative, \(\Sigma \le \mathrm{KL}(p_0\,\|\,p_A)\): the relative entropy at the start of the attack is the most the attacker can dissipate.</p>
+<p><strong>Remark 2 (link to Result 1).</strong> With the entropy \(S(p) = -\int p \ln p\,dw\) and the free energy \(F(p) = \mathbb{E}_p[L_A] - T\,S(p)\), one has \(T\,\mathrm{KL}(p\,\|\,p_A) = F(p) - F(p_A)\). So</p>
+\[ T\,\Sigma = \Big(\mathbb{E}_{p_0}[L_A] - \mathbb{E}_{p_\tau}[L_A]\Big) - T\,\Big(S(p_0) - S(p_\tau)\Big) . \]
+<p>The first bracket is the fall in the attacker's average training loss. Formally, as \(T\) goes to zero with narrow weight distributions, the second term vanishes and (4) becomes (1).</p>
+
+<h2>5. Two consequences</h2>
+
+<p><strong>A. Attack with retained data.</strong> Let the attacker train on the retained data (the data the model was meant to keep), at the same noise level and with the same weight decay as the retraining that defines \(p_R\) below. Then \(p_A\) is \(p_R\), the weight distribution of a model retrained without the forgotten data, and by Remark 1</p>
+\[ \Delta_F^{\,2} \;\le\; \eta\,T\,\tau\,G^2\,\mathrm{KL}(p_u\,\|\,p_R) , \]
+<p>where \(p_u\) is the weight distribution of the released model. \(\mathrm{KL}(p_u\,\|\,p_R)\) is a standard measure of how incomplete the unlearning is. If unlearning is complete (\(p_u = p_R\)), then \(\Delta_F = 0\) for every \(\tau\).</p>
+
+<p><strong>B. Minimum number of steps.</strong> Suppose "the capability is back" means that the capability loss has fallen by \(\Delta_F\). By (3), an attacker using gradient descent with \(\eta \le 1/b\) needs at least</p>
+\[ N = \frac{\Delta_F^{\,2}}{2\,\eta\,G^2\,\Delta_A} \]
+<p>steps. Here \(\Delta_A\) is at most the released model's loss on the attacker's data minus the lowest value that loss can reach.</p>
+
+<h2>6. An example in which the limit is approached</h2>
+
+<p>Take \(d = 1\), \(L_A(w) = \frac{h}{2}w^2\) with \(h &gt; 0\), \(L_F(w) = g\,w\) with \(g &gt; 0\), and \(w_u = w_0 &gt; 0\). Result 1 applies, with \(w(t) = w_0\,e^{-\eta h t}\). Writing \(x = \eta h \tau\):</p>
+\[ \Delta_F = g\,w_0\,(1 - e^{-x}), \qquad \Delta_A = \tfrac{h}{2}\,w_0^2\,(1 - e^{-2x}), \qquad G = g . \]
+<p>The ratio of the left side of (1) to its right side is</p>
+\[ \frac{\Delta_F^{\,2}}{\eta\,\tau\,G^2\,\Delta_A} = \frac{\tanh(x/2)}{x/2} , \]
+<p>which is at most 1 and tends to 1 as \(x\) tends to 0. So (1) cannot be improved by a constant factor, and it becomes loose for long attacks (large \(x\)).</p>
+
+<h2>7. What is known and what is new</h2>
+
+<p>Known:</p>
+<ul>
+<li>Result 1 with the weights themselves in place of \(L_F\) is the inequality "training time is at least the squared distance moved by the weights divided by the drop in training loss" of Seroussi, Alemi, Helias and Ringel [1]. They also give the version with noise, in terms of the Wasserstein-2 distance between weight distributions and the entropy production.</li>
+<li>Limits on how fast the average of an observable can change, in terms of a thermodynamic cost, exist in stochastic thermodynamics, for example Ito and Dechant [2].</li>
+<li>The identity "entropy produced equals the drop in relative entropy to equilibrium" is classical. A general form is in Kolchinsky and Wolpert [3].</li>
+</ul>
+<p>New, as far as searches on 27 November 2026 found (the searches were not exhaustive): the application to relearning attacks on unlearned models. That is, taking the capability loss as the observable, reading the dissipation as what the attacker has available, and consequences A and B.</p>
+
+<h2>8. Limits of these results</h2>
+
+<ul>
+<li>Results 1 and 2 are for plain gradient descent on the whole attack data set. They do not cover training on random subsets of the data, momentum, or the Adam rule.</li>
+<li>\(G\) is the sensitivity along the attacker's path. Measuring it at the released weights gives an estimate, not a bound.</li>
+<li>The limits become loose for long attacks (Section 6).</li>
+<li>Result 3 assumes constant noise that is the same in every direction, and enough regularity for the integrations by parts.</li>
+<li>Rewriting the same model with different weights changes \(\eta\), \(G\) and distances [4].</li>
+<li>Checked by hand. Not checked numerically.</li>
+</ul>
+
+<h2>References</h2>
+
+<ol>
+<li>I. Seroussi, A. A. Alemi, M. Helias, Z. Ringel. Speed Limits for Deep Learning. <a href="https://arxiv.org/abs/2307.14653">arXiv 2307.14653</a>, 2023.</li>
+<li>S. Ito, A. Dechant. Stochastic time-evolution, information geometry and the Cramer-Rao Bound. <a href="https://arxiv.org/abs/1810.06832">arXiv 1810.06832</a>, 2018.</li>
+<li>A. Kolchinsky, D. H. Wolpert. Dependence of integrated, instantaneous, and fluctuating entropy production on the initial state in quantum and classical processes. Phys. Rev. E 104, 054107, 2021. <a href="https://arxiv.org/abs/2103.05734">arXiv 2103.05734</a>.</li>
+<li>D. Rosati, A. Carbo, A. Dadsetan, H. Huang, M. Young, S. Majumdar, F. Rudzicz, H. Sajjad. Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models. <a href="https://arxiv.org/abs/2610.09004">arXiv 2610.09004</a>, 2026.</li>
+</ol>
+
+</div>
+</body>
+</html>
