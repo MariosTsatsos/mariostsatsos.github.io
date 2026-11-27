@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A limit on what a relearning attack can recover | Marios Tsatsos</title>
-<meta name="description" content="Working note: a lower limit on the number of training steps an attacker needs to bring back a capability removed from a model by unlearning.">
+<meta name="description" content="Working note: a lower limit on the training an attacker needs to bring back a capability removed from a model by unlearning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script>
@@ -23,7 +23,7 @@ window.MathJax = {
   --mono:'JetBrains Mono',monospace;--space:'Space Mono',monospace;
 }
 body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
-.c{max-width:820px;margin:0 auto;padding:3rem clamp(1.25rem,5vw,3rem) 5rem}
+.c{max-width:840px;margin:0 auto;padding:3rem clamp(1.25rem,5vw,3rem) 5rem}
 a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 .home{font-family:var(--space);font-size:.85rem;font-weight:700;color:var(--green);letter-spacing:.05em}
 h1{font-family:var(--space);font-size:clamp(1.5rem,3.5vw,2.1rem);line-height:1.25;color:var(--bright);margin:2rem 0 .75rem}
@@ -35,6 +35,9 @@ ul,ol{margin:.9rem 0 .9rem 1.5rem}li{margin:.4rem 0}
 .proof{border-left:1px solid var(--border);padding-left:1.1rem;margin:1.1rem 0}
 .qed{color:var(--dim)}
 strong{color:var(--bright);font-weight:600}
+table{border-collapse:collapse;margin:1rem 0;font-size:.9rem}
+td,th{border:1px solid var(--border);padding:.35rem .7rem;text-align:left}
+th{color:var(--bright)}
 mjx-container{color:var(--bright)}
 mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
 </style>
@@ -45,137 +48,165 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 <a class="home" href="/">mtsatsos.com</a>
 
 <h1>A limit on what a relearning attack can recover</h1>
-<p class="meta">Marios Tsatsos · 27 November 2026 · Working note, not peer reviewed</p>
+<p class="meta">Marios Tsatsos · 27 November 2026 · Working note, version 2, not peer reviewed</p>
 
 <div class="box">
 <p><strong>In one paragraph.</strong> A lab tries to remove a capability from a model (unlearning) and releases the model's weights. An attacker trains the model a little more (fine-tuning) to bring the capability back. This note proves that the attacker needs a minimum amount of training. The minimum is set by two quantities: how fast the error on a test of the capability changes when the weights move, and how far the attacker's own training error can fall. With noise in the training, the second quantity is the dissipation: the drop in relative entropy to the equilibrium of the attacker's training.</p>
 </div>
 
-<h2>1. Setting</h2>
+<h2>1. Setting and notation</h2>
 
 <p>A model is defined by its weights \(w\), a vector in \(\mathbb{R}^d\). The released weights are \(w_u\). The attacker trains the released model further on data of the attacker's choice.</p>
 <ul>
 <li>\(L_A(w)\): the attacker's training loss, that is, the model's error on the attacker's data.</li>
 <li>\(L_F(w)\): the capability loss, that is, the model's error on a test of the removed capability. The capability is back when \(L_F\) is low again.</li>
 <li>\(\eta &gt; 0\): the learning rate, the size of each training step.</li>
-<li>\(T \ge 0\): the noise level of the training.</li>
-<li>\(|x|\) is the Euclidean length of a vector, and \(\nabla\) is the gradient with respect to \(w\).</li>
+<li>\(T &gt; 0\): the noise level of the training (used in Section 4 only).</li>
+<li>\(|x|\) is the Euclidean length of a vector, \(\nabla\) is the gradient with respect to \(w\), and \(B(w_u, r)\) is the closed ball of radius \(r\) around \(w_u\).</li>
 </ul>
-<p>Question: how much can the attack lower \(L_F\)?</p>
 
-<h2>2. Result 1: training without noise, continuous time</h2>
+<h2>2. Theorem 1: training without noise, continuous time</h2>
 
-<p>Assume \(L_A\) and \(L_F\) are continuously differentiable, \(\nabla L_A\) is locally Lipschitz, and \(L_A\) is bounded below (this guarantees that the solution below exists for all times). Let \(w(t)\), \(0 \le t \le \tau\), solve</p>
-\[ \frac{dw}{dt} = -\eta\,\nabla L_A(w), \qquad w(0) = w_u . \]
-<p>Define</p>
-<ul>
-<li>\(\Delta_F = L_F(w(0)) - L_F(w(\tau))\): the capability loss recovered,</li>
-<li>\(\Delta_A = L_A(w(0)) - L_A(w(\tau))\): the fall in the attacker's training loss,</li>
-<li>\(G = \max_{0 \le t \le \tau} |\nabla L_F(w(t))|\): the sensitivity.</li>
-</ul>
+<p><strong>Hypotheses.</strong> \(L_A : \mathbb{R}^d \to \mathbb{R}\) is continuously differentiable, \(\nabla L_A\) is locally Lipschitz, and \(L_A\) is bounded below. \(L_F : \mathbb{R}^d \to \mathbb{R}\) is continuously differentiable.</p>
 <div class="box">
-<p>Then \(\Delta_A \ge 0\) and</p>
+<p><strong>Claims.</strong></p>
+<p>(a) The problem \(\frac{dw}{dt} = -\eta\,\nabla L_A(w)\), \(w(0) = w_u\), has a unique solution on \([0, \infty)\).</p>
+<p>(b) For every \(\tau &gt; 0\) put \(\Delta_F = L_F(w_u) - L_F(w(\tau))\) (the capability loss recovered), \(\Delta_A = L_A(w_u) - L_A(w(\tau))\) (the fall in the attacker's training loss) and \(G = \max_{0 \le t \le \tau} |\nabla L_F(w(t))|\) (the sensitivity). Then \(\Delta_A \ge 0\), \(G\) is finite, and</p>
 \[ \Delta_F^{\,2} \;\le\; \eta\,\tau\,G^2\,\Delta_A . \tag{1} \]
+<p>(c) Put \(M = L_A(w_u) - \inf L_A\). For all \(t \in [0, \tau]\) the path stays in the ball \(B(w_u, r)\) with \(r = \sqrt{\eta\,\tau\,M}\). Hence, if \(|\nabla L_F| \le \bar G\) on that ball, then</p>
+\[ |\Delta_F| \;\le\; \bar G\,\sqrt{\eta\,\tau\,M} . \tag{1'} \]
+<p>The right side of (1') uses no information about the path of the attack.</p>
 </div>
 <div class="proof">
 <p><strong>Proof.</strong></p>
-<p>(i) Along the solution, \(\frac{d}{dt}L_A(w(t)) = \nabla L_A \cdot \frac{dw}{dt} = -\frac{1}{\eta}\left|\frac{dw}{dt}\right|^2\). Integrating from \(0\) to \(\tau\) gives \(\int_0^\tau \left|\frac{dw}{dt}\right|^2 dt = \eta\,\Delta_A\). Hence \(\Delta_A \ge 0\).</p>
-<p>(ii) \(\Delta_F = -\int_0^\tau \nabla L_F(w(t)) \cdot \frac{dw}{dt}\,dt\), so \(|\Delta_F| \le G \int_0^\tau \left|\frac{dw}{dt}\right| dt\).</p>
-<p>(iii) By the Cauchy-Schwarz inequality, \(\int_0^\tau \left|\frac{dw}{dt}\right| dt \le \sqrt{\tau \int_0^\tau \left|\frac{dw}{dt}\right|^2 dt} = \sqrt{\tau\,\eta\,\Delta_A}\).</p>
-<p>Combining (ii) and (iii) and squaring gives (1). <span class="qed">End of proof.</span></p>
+<p>Step 1. \(M\) is finite because \(L_A\) is bounded below. Since \(\nabla L_A\) is locally Lipschitz, the Picard-Lindelöf theorem and the standard continuation argument give a unique solution on a maximal interval \([0, t^*)\). On it, \(w\) is continuously differentiable and \(\frac{d}{dt}L_A(w(t)) = \nabla L_A(w(t)) \cdot \frac{dw}{dt} = -\frac{1}{\eta}\left|\frac{dw}{dt}\right|^2 \le 0\). Integrating over \([0, t]\):</p>
+\[ \int_0^t \left|\frac{dw}{ds}\right|^2 ds = \eta\,\big(L_A(w_u) - L_A(w(t))\big) \le \eta\,M . \tag{A} \]
+<p>Step 2. By the Cauchy-Schwarz inequality and (A),</p>
+\[ |w(t) - w_u| \le \int_0^t \left|\frac{dw}{ds}\right| ds \le \sqrt{t \int_0^t \left|\frac{dw}{ds}\right|^2 ds} \le \sqrt{t\,\eta\,M} . \tag{B} \]
+<p>Step 3 (the solution exists for all times). If \(t^*\) were finite, (B) would keep \(w(t)\) in the compact ball \(B(w_u, \sqrt{t^*\,\eta\,M})\) for all \(t &lt; t^*\). A maximal solution with finite \(t^*\) must leave every compact set as \(t \to t^*\). This is a contradiction, so \(t^* = \infty\). This proves (a), and (B) with \(t \le \tau\) proves the first statement of (c).</p>
+<p>Step 4. Fix \(\tau\). From (A) with \(t = \tau\): \(\int_0^\tau \left|\frac{dw}{dt}\right|^2 dt = \eta\,\Delta_A\), so \(\Delta_A \ge 0\). The function \(t \mapsto |\nabla L_F(w(t))|\) is continuous on the compact interval \([0, \tau]\), so \(G\) is finite and attained.</p>
+<p>Step 5. Since \(L_F\) and \(w\) are continuously differentiable, \(\Delta_F = -\int_0^\tau \nabla L_F(w(t)) \cdot \frac{dw}{dt}\,dt\). Hence</p>
+\[ |\Delta_F| \le G \int_0^\tau \left|\frac{dw}{dt}\right| dt \le G\,\sqrt{\tau \int_0^\tau \left|\frac{dw}{dt}\right|^2 dt} = G\,\sqrt{\tau\,\eta\,\Delta_A} . \]
+<p>Squaring gives (1).</p>
+<p>Step 6. For (1'): by the first statement of (c) the path lies in the ball, so \(G \le \bar G\), and \(\Delta_A \le M\). Insert both in (1). <span class="qed">End of proof.</span></p>
 </div>
-<p><strong>What it says.</strong> To lower the capability loss by \(\Delta_F &gt; 0\), the attack must last at least</p>
-\[ \tau \;\ge\; \frac{\Delta_F^{\,2}}{\eta\,G^2\,\Delta_A} . \]
-<p>If \(\nabla L_A(w_u) = 0\), the weights do not move and \(\Delta_F = 0\). An attack whose training loss cannot fall recovers nothing.</p>
+<p><strong>Corollary 1.</strong> If \(\Delta_F \ne 0\) then \(\Delta_A &gt; 0\), \(G &gt; 0\) and \(\tau \ge \Delta_F^{\,2} / (\eta\,G^2\,\Delta_A)\), with \(G\) and \(\Delta_A\) those of the same \(\tau\). If \(\nabla L_A(w_u) = 0\), the constant function \(w(t) = w_u\) solves the problem, so by the uniqueness in (a) it is the solution, and \(\Delta_F = 0\): an attack whose training loss cannot fall recovers nothing.</p>
 
-<h2>3. Result 2: training without noise, in steps (gradient descent)</h2>
+<h2>3. Theorem 2: training without noise, in steps (gradient descent)</h2>
 
-<p>Assume \(L_F\) is continuously differentiable, and \(L_A\) is differentiable with a \(b\)-Lipschitz gradient: \(|\nabla L_A(x) - \nabla L_A(y)| \le b\,|x - y|\) for all \(x, y\). Let \(0 &lt; \eta &lt; 2/b\) and</p>
-\[ w_{k+1} = w_k - \eta\,\nabla L_A(w_k), \qquad w_0 = w_u . \]
-<p>It is enough that the Lipschitz condition holds along each straight segment from \(w_k\) to \(w_{k+1}\).</p>
-<p>After \(n\) steps define \(\Delta_F = L_F(w_0) - L_F(w_n)\), \(\Delta_A = L_A(w_0) - L_A(w_n)\), and let \(G\) be the maximum of \(|\nabla L_F|\) over the straight segments joining \(w_k\) to \(w_{k+1}\), \(k = 0, \dots, n-1\).</p>
+<p><strong>Hypotheses.</strong> \(L_A : \mathbb{R}^d \to \mathbb{R}\) is differentiable and \(\nabla L_A\) is \(b\)-Lipschitz: \(|\nabla L_A(x) - \nabla L_A(y)| \le b\,|x - y|\) for all \(x, y\), with \(b &gt; 0\). \(L_A\) is bounded below. \(L_F\) is continuously differentiable. \(0 &lt; \eta &lt; 2/b\). The iterates are \(w_0 = w_u\), \(w_{k+1} = w_k - \eta\,\nabla L_A(w_k)\).</p>
 <div class="box">
-<p>Then \(\Delta_A \ge 0\) and</p>
-\[ \Delta_F^{\,2} \;\le\; \frac{\eta\,n\,G^2\,\Delta_A}{1 - \eta b/2} . \tag{2} \]
-<p>For \(\eta \le 1/b\) this gives \(\Delta_F^{\,2} \le 2\,\eta\,n\,G^2\,\Delta_A\), so the number of steps satisfies</p>
+<p><strong>Claims.</strong> For \(n \ge 1\) put \(\Delta_F = L_F(w_0) - L_F(w_n)\), \(\Delta_A = L_A(w_0) - L_A(w_n)\), and let \(G\) be the maximum of \(|\nabla L_F|\) over the union of the straight segments \([w_k, w_{k+1}]\), \(k = 0, \dots, n-1\). Put \(c = 1 - \eta b/2\), so \(0 &lt; c &lt; 1\). Then \(\Delta_A \ge 0\) and</p>
+\[ \Delta_F^{\,2} \;\le\; \frac{\eta\,n\,G^2\,\Delta_A}{c} . \tag{2} \]
+<p>If \(\eta \le 1/b\), then \(c \ge 1/2\) and \(\Delta_F^{\,2} \le 2\,\eta\,n\,G^2\,\Delta_A\). So, if \(\Delta_F \ne 0\),</p>
 \[ n \;\ge\; \frac{\Delta_F^{\,2}}{2\,\eta\,G^2\,\Delta_A} . \tag{3} \]
+<p>Moreover, with \(M = L_A(w_0) - \inf L_A\), every segment \([w_k, w_{k+1}]\), \(k &lt; n\), lies in the ball \(B(w_0, r_n)\) with \(r_n = \sqrt{\eta\,n\,M/c}\). Hence, if \(|\nabla L_F| \le \bar G\) on that ball,</p>
+\[ |\Delta_F| \;\le\; \bar G\,\sqrt{\eta\,n\,M/c} . \tag{2'} \]
 </div>
 <div class="proof">
 <p><strong>Proof.</strong> Write \(g_k = \nabla L_A(w_k)\).</p>
-<p>(i) A \(b\)-Lipschitz gradient implies \(L_A(y) \le L_A(x) + \nabla L_A(x)\cdot(y-x) + \frac{b}{2}|y-x|^2\). With \(x = w_k\) and \(y = w_{k+1}\): \(L_A(w_{k+1}) \le L_A(w_k) - \eta\left(1 - \frac{\eta b}{2}\right)|g_k|^2\). Summing over \(k\): \(\sum_{k=0}^{n-1} |g_k|^2 \le \frac{\Delta_A}{\eta\,(1 - \eta b/2)}\). Hence \(\Delta_A \ge 0\).</p>
-<p>(ii) By the mean value inequality on each segment, \(|L_F(w_{k+1}) - L_F(w_k)| \le G\,|w_{k+1} - w_k| = G\,\eta\,|g_k|\). So \(|\Delta_F| \le G\,\eta \sum_{k=0}^{n-1} |g_k|\).</p>
-<p>(iii) By the Cauchy-Schwarz inequality, \(\sum_{k=0}^{n-1} |g_k| \le \sqrt{n \sum_{k=0}^{n-1} |g_k|^2}\).</p>
-<p>Combining: \(|\Delta_F| \le G\,\eta \sqrt{\frac{n\,\Delta_A}{\eta\,(1 - \eta b/2)}} = G \sqrt{\frac{\eta\,n\,\Delta_A}{1 - \eta b/2}}\). Squaring gives (2). For \(\eta \le 1/b\) we have \(1 - \eta b/2 \ge 1/2\), which gives (3). <span class="qed">End of proof.</span></p>
+<p>Step 1 (each step lowers the loss). Since \(\nabla L_A\) is Lipschitz it is continuous, so \(L_A\) is continuously differentiable and for any \(x, y\)</p>
+\[ L_A(y) - L_A(x) - \nabla L_A(x)\cdot(y - x) = \int_0^1 \big(\nabla L_A(x + s(y-x)) - \nabla L_A(x)\big)\cdot(y - x)\,ds \le \int_0^1 b\,s\,|y-x|^2\,ds = \frac{b}{2}|y-x|^2 . \]
+<p>With \(x = w_k\) and \(y = w_{k+1} = w_k - \eta g_k\): \(L_A(w_{k+1}) \le L_A(w_k) - \eta|g_k|^2 + \frac{b}{2}\eta^2|g_k|^2 = L_A(w_k) - \eta\,c\,|g_k|^2\). Summing over \(k = 0, \dots, m-1\) for any \(m \le n\):</p>
+\[ \sum_{k &lt; m} |g_k|^2 \le \frac{L_A(w_0) - L_A(w_m)}{\eta\,c} \le \frac{M}{\eta\,c} . \tag{C} \]
+<p>With \(m = n\) this gives \(\Delta_A \ge 0\) and \(\sum_{k &lt; n} |g_k|^2 \le \Delta_A/(\eta\,c)\).</p>
+<p>Step 2. The union of the \(n\) segments is compact and \(\nabla L_F\) is continuous, so \(G\) is finite and attained. For each \(k\), \(L_F(w_{k+1}) - L_F(w_k) = \int_0^1 \nabla L_F\big(w_k + s(w_{k+1} - w_k)\big)\cdot(w_{k+1} - w_k)\,ds\), so \(|L_F(w_{k+1}) - L_F(w_k)| \le G\,|w_{k+1} - w_k| = G\,\eta\,|g_k|\). Summing: \(|\Delta_F| \le G\,\eta \sum_{k &lt; n} |g_k|\).</p>
+<p>Step 3. By the Cauchy-Schwarz inequality, \(\sum_{k &lt; n} |g_k| \le \sqrt{n \sum_{k &lt; n} |g_k|^2} \le \sqrt{n\,\Delta_A/(\eta\,c)}\).</p>
+<p>Step 4. Combining: \(|\Delta_F| \le G\,\eta\,\sqrt{n\,\Delta_A/(\eta\,c)} = G\,\sqrt{\eta\,n\,\Delta_A/c}\). Squaring gives (2), and (3) follows from \(c \ge 1/2\).</p>
+<p>Step 5 (the ball). For \(m \le n\), by (C), \(|w_m - w_0| \le \eta \sum_{k &lt; m} |g_k| \le \eta\,\sqrt{m\,M/(\eta\,c)} \le \sqrt{\eta\,n\,M/c} = r_n\). A ball is convex, so each segment between two of its points lies in it. Then \(G \le \bar G\) and \(\Delta_A \le M\) give (2'). <span class="qed">End of proof.</span></p>
 </div>
 
-<h2>4. Result 3: training with noise</h2>
+<h2>4. Theorem 3: training with noise</h2>
 
-<p>Let \(T &gt; 0\) and let the attack be the diffusion</p>
-\[ dw = -\eta\,\nabla L_A(w)\,dt + \sqrt{2\,\eta\,T}\;dB_t , \]
-<p>where \(B_t\) is standard Brownian motion. Let \(p_t\) be the probability density of \(w(t)\), and let</p>
-\[ p_A(w) = \frac{1}{Z}\,e^{-L_A(w)/T} \]
-<p>be the equilibrium density of this training, assumed normalisable (\(Z\) finite). Assume \(L_A\) is twice and \(L_F\) once continuously differentiable. Assume the starting density \(p_0\) is smooth and positive with \(\mathrm{KL}(p_0\,\|\,p_A)\) finite, and that \(p_t\) decays fast enough that the integrations by parts below have no boundary terms and all integrals are finite.</p>
-<p>Two points about what this result covers. First, it is a statement about averages over a distribution of released weights and over the noise, not about one training run. Second, for one fixed set of released weights the starting distribution is a single point and its relative entropy is infinite; the result then applies from any later time \(t_0 &gt; 0\), once the noise has spread the distribution.</p>
-<p>The relative entropy of \(p\) with respect to \(q\) is \(\mathrm{KL}(p\,\|\,q) = \int p \ln\frac{p}{q}\,dw\). It is zero when the two distributions are equal and positive otherwise. Define</p>
-<ul>
-<li>\(\Delta_F = \mathbb{E}_{p_0}[L_F] - \mathbb{E}_{p_\tau}[L_F]\): the average capability loss recovered,</li>
-<li>\(\Sigma = \mathrm{KL}(p_0\,\|\,p_A) - \mathrm{KL}(p_\tau\,\|\,p_A)\): the dissipation, that is, the drop in relative entropy to the attacker's equilibrium,</li>
-<li>\(G^2 = \sup_{0 \le t \le \tau} \mathbb{E}_{p_t}\!\left[|\nabla L_F|^2\right]\), assumed finite: the mean squared sensitivity.</li>
-</ul>
+<p><strong>Setting.</strong> The attack is the diffusion \(dw = -\eta\,\nabla L_A(w)\,dt + \sqrt{2\,\eta\,T}\;dB_t\), where \(B_t\) is standard Brownian motion. \(p_t\) is the probability density of \(w(t)\), and \(p_A(w) = e^{-L_A(w)/T}/Z\) is the equilibrium density of this training. The relative entropy of \(p\) with respect to \(q\) is \(\mathrm{KL}(p\,\|\,q) = \int p \ln\frac{p}{q}\,dw\); it is zero when the two distributions are equal and positive otherwise.</p>
+
+<p><strong>Regularity hypothesis (H).</strong> \(L_A\) is twice continuously differentiable, \(L_F\) is continuously differentiable, and \(Z\) is finite. The diffusion has a solution on \([0, \tau]\) and \(w(t)\) has a positive density \(p_t\). The functions \(p\), \(\partial_t p\) and the first and second \(w\)-derivatives of \(p\) are continuous on \([0, \tau] \times \mathbb{R}^d\), and \(p\) solves the Fokker-Planck equation \(\partial_t p = \nabla\cdot(\eta\,p\,\nabla L_A) + \eta T\,\nabla^2 p\). Put</p>
+\[ v = -\eta\,\nabla L_A - \eta T\,\nabla \ln p = -\eta T\,\nabla \ln\frac{p}{p_A}, \qquad A(t) = \int p\,|v|^2\,dw, \qquad B(t) = \int p\,|\nabla L_F|^2\,dw . \]
+<p>\(A\) and \(B\) are bounded on \([0, \tau]\), \(\int p\,|L_F|\,dw\) and \(\mathrm{KL}(p_t\,\|\,p_A)\) are finite, and for every \(t \in [0, \tau]\) (one-sided at the two ends):</p>
+\[ \text{(H1)}\quad \frac{d}{dt}\,\mathrm{KL}(p_t\,\|\,p_A) = -\frac{A(t)}{\eta\,T}, \qquad\qquad \text{(H2)}\quad \frac{d}{dt}\,\mathbb{E}_{p_t}[L_F] = \int p\,v\cdot\nabla L_F\,dw . \]
+<p>(H1) and (H2) are what the Fokker-Planck equation, written as \(\partial_t p = -\nabla\cdot(p\,v)\), gives after integration by parts when the boundary terms vanish. They are assumed here, not derived. Proposition 3a gives a case in which they hold, and Remark 3d says where the general theory is.</p>
+
 <div class="box">
-<p>Then \(\Sigma \ge 0\) and</p>
+<p><strong>Claims.</strong> Put \(\Delta_F = \mathbb{E}_{p_0}[L_F] - \mathbb{E}_{p_\tau}[L_F]\) (the average capability loss recovered), \(\Sigma = \mathrm{KL}(p_0\,\|\,p_A) - \mathrm{KL}(p_\tau\,\|\,p_A)\) (the dissipation: the drop in relative entropy to the attacker's equilibrium), and \(G^2 = \sup_{0 \le t \le \tau} B(t)\) (the mean squared sensitivity, finite by (H)). Then \(\Sigma \ge 0\) and</p>
 \[ \Delta_F^{\,2} \;\le\; \eta\,T\,\tau\,G^2\,\Sigma . \tag{4} \]
 </div>
 <div class="proof">
 <p><strong>Proof.</strong></p>
-<p>(i) The density obeys the Fokker-Planck equation \(\partial_t p = \nabla\cdot(\eta\,p\,\nabla L_A) + \eta T\,\nabla^2 p = -\nabla\cdot(p\,v)\), with the velocity field \(v = -\eta\,\nabla L_A - \eta T\,\nabla \ln p = -\eta T\,\nabla \ln\frac{p}{p_A}\).</p>
-<p>(ii) \(\frac{d}{dt}\mathrm{KL}(p_t\,\|\,p_A) = \int (\partial_t p)\,\ln\frac{p}{p_A}\,dw\); the remaining term is \(\frac{d}{dt}\int p\,dw = 0\). Integrating by parts, this equals \(\int p\,v\cdot\nabla\ln\frac{p}{p_A}\,dw = -\frac{1}{\eta T}\int p\,|v|^2\,dw\). Integrating over time: \(\int_0^\tau\!\!\int p\,|v|^2\,dw\,dt = \eta\,T\,\Sigma\). Hence \(\Sigma \ge 0\).</p>
-<p>(iii) \(\frac{d}{dt}\mathbb{E}_{p_t}[L_F] = \int L_F\,\partial_t p\,dw = \int p\,v\cdot\nabla L_F\,dw\). By the Cauchy-Schwarz inequality, \(\left|\frac{d}{dt}\mathbb{E}_{p_t}[L_F]\right| \le \sqrt{\int p\,|\nabla L_F|^2\,dw}\;\sqrt{\int p\,|v|^2\,dw} \le G\,\sqrt{\int p\,|v|^2\,dw}\).</p>
-<p>(iv) Integrating over time and using the Cauchy-Schwarz inequality in \(t\): \(|\Delta_F| \le G \int_0^\tau \sqrt{\int p\,|v|^2\,dw}\;dt \le G\,\sqrt{\tau \int_0^\tau\!\!\int p\,|v|^2\,dw\,dt} = G\,\sqrt{\tau\,\eta\,T\,\Sigma}\). Squaring gives (4). <span class="qed">End of proof.</span></p>
+<p>Step 1. By (H), both \(t \mapsto \mathrm{KL}(p_t\,\|\,p_A)\) and \(t \mapsto \mathbb{E}_{p_t}[L_F]\) have bounded derivatives on \([0, \tau]\), so the fundamental theorem of calculus applies to both. Integrating (H1) over \([0, \tau]\): \(\int_0^\tau A(t)\,dt = \eta\,T\,\Sigma\). Hence \(\Sigma \ge 0\).</p>
+<p>Step 2. By (H2) and the Cauchy-Schwarz inequality in \(w\): \(\left|\frac{d}{dt}\mathbb{E}_{p_t}[L_F]\right| \le \sqrt{B(t)}\,\sqrt{A(t)} \le G\,\sqrt{A(t)}\).</p>
+<p>Step 3. Integrating over \([0, \tau]\) and using the Cauchy-Schwarz inequality in \(t\): \(|\Delta_F| \le G \int_0^\tau \sqrt{A(t)}\,dt \le G\,\sqrt{\tau \int_0^\tau A(t)\,dt} = G\,\sqrt{\tau\,\eta\,T\,\Sigma}\). Squaring gives (4). <span class="qed">End of proof.</span></p>
 </div>
-<p><strong>Remark 1 (the dissipation).</strong> Step (ii) is the classical statement that, for a system relaxing to equilibrium, the entropy produced equals the drop in relative entropy to the equilibrium distribution; see [3] for a general form. \(\Sigma\) is this dissipation, with the attacker's equilibrium as the target. Since relative entropy is never negative, \(\Sigma \le \mathrm{KL}(p_0\,\|\,p_A)\): the relative entropy at the start of the attack is the most the attacker can dissipate.</p>
-<p><strong>Remark 2 (link to Result 1).</strong> With the entropy \(S(p) = -\int p \ln p\,dw\) and the free energy \(F(p) = \mathbb{E}_p[L_A] - T\,S(p)\), one has \(T\,\mathrm{KL}(p\,\|\,p_A) = F(p) - F(p_A)\). So</p>
+
+<p><strong>Proposition 3a (a case in which (H) holds and everything is explicit).</strong> Let \(L_A(w) = \frac12 \sum_i h_i w_i^2\) with all \(h_i &gt; 0\), let \(p_0\) be Gaussian with mean \(m(0)\) and diagonal covariance with entries \(s_i(0)^2 &gt; 0\), and let \(L_F(w) = g\cdot w + \frac12 \sum_i c_i w_i^2\). Then \(p_t\) is Gaussian with</p>
+\[ m_i(t) = m_i(0)\,e^{-\eta h_i t}, \qquad s_i(t)^2 = \frac{T}{h_i} + \Big(s_i(0)^2 - \frac{T}{h_i}\Big)e^{-2\eta h_i t}, \]
+<p>\(p_A\) is Gaussian with mean \(0\) and variances \(T/h_i\), and</p>
+\[ \mathrm{KL}(p_t\,\|\,p_A) = \frac12 \sum_i \Big[\frac{h_i (s_i^2 + m_i^2)}{T} - 1 - \ln\frac{h_i s_i^2}{T}\Big], \qquad A(t) = \eta^2 \sum_i \Big[\frac{(T - h_i s_i^2)^2}{s_i^2} + h_i^2 m_i^2\Big], \]
+\[ \mathbb{E}_{p_t}[L_F] = \sum_i \Big[g_i m_i + \frac{c_i}{2}(m_i^2 + s_i^2)\Big], \qquad B(t) = \sum_i \Big[(g_i + c_i m_i)^2 + c_i^2 s_i^2\Big] . \]
+<p>All of these are smooth in \(t\) on \([0, \tau]\), including \(t = 0\) because \(s_i(t)^2 &gt; 0\), and direct differentiation of these formulas gives (H1) and (H2). So (H) holds and (4) holds.</p>
+
+<p><strong>Remark 3b (one fixed set of released weights).</strong> If the attack starts from one point \(w_u\), then \(p_0\) is a point mass and \(\mathrm{KL}(p_0\,\|\,p_A)\) is infinite. Theorem 3 then applies on \([t_0, \tau]\) for any \(t_0 &gt; 0\) such that (H) holds on \([t_0, \tau]\), with \(\Delta_F\) and \(\Sigma\) measured from \(t_0\) and \(\tau - t_0\) in place of \(\tau\). It gives no bound on \([0, t_0]\), and \(\mathrm{KL}(p_{t_0}\,\|\,p_A)\) grows like \(\frac{d}{2}\ln\frac{1}{t_0}\) as \(t_0 \to 0\). For an attack without noise that starts from one fixed set of released weights, Theorems 1 and 2 are the statements to use.</p>
+
+<p><strong>Remark 3c (what the result is about).</strong> \(\Delta_F\) is the change of the average of \(L_F\) over the noise and over the starting distribution \(p_0\). It is not a statement about one run.</p>
+
+<p><strong>Remark 3d (link to known results, and where (H) is known to hold).</strong> Let \(G_\infty = \sup_w |\nabla L_F(w)|\), when finite. Then (4) with \(G_\infty\) in place of \(G\) follows from two known facts: the thermodynamic speed limit \(W_2(p_0, p_\tau)^2 \le \eta\,T\,\tau\,\Sigma\), where \(W_2\) is the Wasserstein-2 distance (stated for training in [1], in the form due to Benamou and Brenier), and the inequality \(|\mathbb{E}_p[f] - \mathbb{E}_q[f]| \le \mathrm{Lip}(f)\,W_1(p, q) \le \mathrm{Lip}(f)\,W_2(p, q)\) for a Lipschitz function \(f\). Theorem 3 does not need \(L_F\) to be globally Lipschitz: \(G\) is a root mean square under \(p_t\), not a worst case over all weights. The general theory of the Fokker-Planck equation as a gradient flow of the relative entropy, including the identity behind (H1) for potentials whose curvature is bounded below and starting distributions with finite second moment and finite relative entropy, is in [5], Chapters 8 and 11.</p>
+
+<p><strong>Remark 3e (free energy form, and the name dissipation).</strong> With the entropy \(S(p) = -\int p \ln p\,dw\) and the free energy \(F(p) = \mathbb{E}_p[L_A] - T\,S(p)\), and provided \(\mathbb{E}_p[L_A]\) and \(S(p)\) are finite, \(T\,\mathrm{KL}(p\,\|\,p_A) = F(p) - F(p_A)\) with \(F(p_A) = -T \ln Z\). So</p>
 \[ T\,\Sigma = \Big(\mathbb{E}_{p_0}[L_A] - \mathbb{E}_{p_\tau}[L_A]\Big) - T\,\Big(S(p_0) - S(p_\tau)\Big) . \]
-<p>The first bracket is the fall in the attacker's average training loss (with noise it can be negative). Formally, as \(T\) goes to zero with narrow weight distributions, the second term vanishes and (4) becomes (1).</p>
+<p>\(A(t)/(\eta T)\) is the entropy production rate of this diffusion (with Boltzmann's constant set to 1), so \(\Sigma\) is the total entropy produced. That the entropy produced by a relaxation equals the drop in relative entropy to the equilibrium distribution is classical; see [3] for a general form. Formally, as \(T \to 0\) with narrow weight distributions, the second bracket vanishes and (4) becomes (1).</p>
 
-<h2>5. Two consequences</h2>
+<h2>5. Consequences</h2>
 
-<p><strong>A. Attack with retained data.</strong> Let \(L_R\) be the training loss on the retained data (the data the model was meant to keep), weight decay included, and let \(p_R = e^{-L_R/T}/Z\). This is the weight distribution of a model retrained without the forgotten data, when that retraining is the same noisy training run to equilibrium. If the attacker trains on the retained data with the same loss and the same noise level \(T\), then \(p_A = p_R\), and by Remark 1</p>
-\[ \Delta_F^{\,2} \;\le\; \eta\,T\,\tau\,G^2\,\mathrm{KL}(p_u\,\|\,p_R) , \]
-<p>where \(p_u\) is the weight distribution of the released model. \(\mathrm{KL}(p_u\,\|\,p_R)\) is a measure of how incomplete the unlearning is. If unlearning is complete (\(p_u = p_R\)), then \(\Delta_F = 0\) for every \(\tau\).</p>
+<p><strong>A. Attack with retained data.</strong> Let \(L_R\) be the training loss on the retained data (the data the model was meant to keep), weight decay included, and let \(p_R = e^{-L_R/T}/Z\) with \(Z\) finite. This is the weight distribution of a model retrained without the forgotten data, when that retraining is the same noisy training run to equilibrium. Let \(p_0\) be the distribution of the released weights over the randomness of training and unlearning. If the attacker uses exactly the loss \(L_R\), full gradients, and noise of the same level \(T\) in every direction, then \(p_A = p_R\) and, since relative entropy is never negative, \(\Sigma \le \mathrm{KL}(p_0\,\|\,p_R)\). So, under (H),</p>
+\[ \Delta_F^{\,2} \;\le\; \eta\,T\,\tau\,G^2\,\mathrm{KL}(p_0\,\|\,p_R) . \]
+<p>\(\mathrm{KL}(p_0\,\|\,p_R)\) is a measure of how incomplete the unlearning is. If \(p_0 = p_R\) then \(\Sigma = -\mathrm{KL}(p_\tau\,\|\,p_R) \le 0\), so \(\Sigma \ge 0\) forces \(p_t = p_R\) on \([0, \tau]\) and \(\Delta_F = 0\): after complete unlearning, this attack recovers nothing on average. For one fixed set of released weights \(\mathrm{KL}(p_0\,\|\,p_R)\) is infinite (Remark 3b).</p>
 
-<p><strong>B. Minimum number of steps.</strong> Suppose "the capability is back" means that the capability loss has fallen by \(\Delta_F\). By (3), an attacker using gradient descent with \(\eta \le 1/b\) needs at least</p>
-\[ N = \frac{\Delta_F^{\,2}}{2\,\eta\,G^2\,\Delta_A} \]
-<p>steps. Here \(\Delta_A\) is at most the released model's loss on the attacker's data minus the infimum of that loss. \(N\) is a guarantee only if \(G\) is replaced by an upper bound on the sensitivity over the whole path of the attack.</p>
+<p><strong>B. Minimum number of steps (gradient descent).</strong> Assume the hypotheses of Theorem 2 and \(\eta \le 1/b\). If after \(n\) steps \(L_F\) has fallen by \(\Delta_F &gt; 0\), then</p>
+\[ n \;\ge\; N = \frac{\Delta_F^{\,2}}{2\,\eta\,G^2\,\Delta_A} , \]
+<p>where \(G\) and \(\Delta_A\) are measured on those same \(n\) steps. A version that uses only quantities available before the attack: by (2') with \(c \ge 1/2\), an attack of \(n\) steps cannot lower \(L_F\) by more than \(\bar G_n \sqrt{2\,\eta\,n\,M}\), where \(\bar G_n\) is the largest value of \(|\nabla L_F|\) on the ball of radius \(\sqrt{2\,\eta\,n\,M}\) around the released weights and \(M = L_A(w_u) - \inf L_A\). Hence a fall of at least \(\Delta &gt; 0\) needs \(n \ge \min\{m : 2\,\eta\,m\,M\,\bar G_m^{\,2} \ge \Delta^2\}\).</p>
 
-<h2>6. An example in which the limit is approached</h2>
+<p><strong>C. Sharper forms.</strong> In each proof one factor was bounded by its maximum. Keeping it inside the Cauchy-Schwarz inequality gives: in (1), \(\tau G^2\) can be replaced by \(\int_0^\tau |\nabla L_F(w(t))|^2 dt\); in (2), \(n G^2\) by \(\sum_{k &lt; n} G_k^2\), where \(G_k\) is the maximum of \(|\nabla L_F|\) on the segment \([w_k, w_{k+1}]\); in (4), \(\tau G^2\) by \(\int_0^\tau B(t)\,dt\).</p>
 
-<p>Take \(d = 1\), \(L_A(w) = \frac{h}{2}w^2\) with \(h &gt; 0\), \(L_F(w) = g\,w\) with \(g &gt; 0\), and \(w_u = w_0 &gt; 0\). Result 1 applies, with \(w(t) = w_0\,e^{-\eta h t}\). Writing \(x = \eta h \tau\):</p>
-\[ \Delta_F = g\,w_0\,(1 - e^{-x}), \qquad \Delta_A = \tfrac{h}{2}\,w_0^2\,(1 - e^{-2x}), \qquad G = g . \]
-<p>The ratio of the left side of (1) to its right side is</p>
+<h2>6. Examples in which the limits are reached</h2>
+
+<p><strong>Continuous time.</strong> Take \(d = 1\), \(h &gt; 0\), \(g &gt; 0\), \(L_A(w) = \frac{h}{2}w^2\), \(L_F(w) = g\,w\), and \(w_u = w_0 &gt; 0\). Then \(w(t) = w_0 e^{-\eta h t}\). Writing \(x = \eta h \tau\): \(\Delta_F = g\,w_0\,(1 - e^{-x})\), \(\Delta_A = \frac{h}{2} w_0^2 (1 - e^{-2x})\), \(G = g\), and</p>
 \[ \frac{\Delta_F^{\,2}}{\eta\,\tau\,G^2\,\Delta_A} = \frac{\tanh(x/2)}{x/2} , \]
-<p>which is at most 1 and tends to 1 as \(x\) tends to 0. So (1) cannot be improved by a constant factor, and it becomes loose for long attacks (large \(x\)).</p>
+<p>which is strictly less than 1 for \(x &gt; 0\) and tends to 1 as \(x \to 0\). So the constant in (1) cannot be improved, equality is not attained, and (1) becomes loose for long attacks (large \(x\)).</p>
+<p><strong>In steps.</strong> With the same \(L_A\) and \(L_F\), \(b = h\) and \(0 &lt; \eta &lt; 2/h\), put \(r = 1 - \eta h\). Then \(\Delta_F = g\,w_0\,(1 - r^n)\) and \(\Delta_A = \frac{h}{2} w_0^2 (1 - r^{2n})\). With \(n = 1\) the two sides of (2) are equal for every such \(\eta\), and at \(\eta = 1/h\) the ball radius \(r_1 = w_0\) and (2') are attained too.</p>
 
-<h2>7. What is known and what is new</h2>
+<h2>7. Checks carried out</h2>
+
+<p><strong>By hand.</strong> Three independent reviews of this version, by AI referees that had not seen how it was derived, found no mathematical error: one of Theorems 1 and 2, two of Theorem 3. Their corrections of wording and hypotheses are included above. No human expert has reviewed it yet.</p>
+<p><strong>Numerically.</strong> For random test cases, both sides of each inequality were computed and the largest value of left side divided by right side was recorded. A value above 1 would be a counterexample.</p>
+<table>
+<tr><th>Inequality</th><th>Test cases</th><th>Largest left / right</th><th>Above 1</th></tr>
+<tr><td>(2), gradient descent, non-convex \(L_A\), up to 20 weights, learning rate up to 0.9999 of \(2/b\)</td><td>4,000</td><td>0.869079</td><td>0</td></tr>
+<tr><td>(2), sharper form of Consequence C</td><td>4,000</td><td>0.935138</td><td>0</td></tr>
+<tr><td>(1), continuous time, one-dimensional example against \(\tanh(x/2)/(x/2)\)</td><td>5 values of \(x\)</td><td>agree to 8 decimals</td><td>0</td></tr>
+<tr><td>(1), continuous time, random cases</td><td>300</td><td>0.995595</td><td>0</td></tr>
+<tr><td>(4), noise, Gaussian case of Proposition 3a</td><td>20,000</td><td>0.999444</td><td>0</td></tr>
+<tr><td>(4), sharper form of Consequence C</td><td>20,000</td><td>1 minus 1.35e-07</td><td>0</td></tr>
+</table>
+<p>The ball statement of Theorem 2 is an exact equality for one weight, a quadratic \(L_A\) and one step; there the computed ratio differs from 1 by rounding only (at most 5.23e-13). Identity (H1) in the Gaussian case was checked by finite differences at 43,069 points, with largest relative gap 2.68e-08. A direct simulation of the noisy training with 200,000 runs agreed with the formulas of Proposition 3a within sampling error (mean of the weight 0.19402 against 0.19520; variance 0.23562 against 0.23569). The script and its printed output: <a href="relearning-limit-check.py">relearning-limit-check.py</a>, <a href="relearning-limit-check-output.txt">relearning-limit-check-output.txt</a>.</p>
+
+<h2>8. What is known and what is new</h2>
 
 <p>Known:</p>
 <ul>
-<li>Result 1 with \(L_F(w) = u \cdot w\), where \(u\) is the unit vector along \(w(0) - w(\tau)\) (so that \(G = 1\)), gives \(\tau \ge |w(\tau) - w(0)|^2 / (\eta\,\Delta_A)\). For \(\eta = 1\) this is the inequality "training time is at least the squared distance moved by the weights divided by the drop in training loss" of Seroussi, Alemi, Helias and Ringel [1], who also give a version with noise in terms of the Wasserstein-2 distance between weight distributions and the entropy production. Steps (i) and (iii) of the proof alone give that inequality; step (ii) is what is added here.</li>
+<li>Theorem 1 with \(L_F(w) = u \cdot w\), where \(u\) is the unit vector along \(w(0) - w(\tau)\) (so that \(G = 1\)), gives \(\tau \ge |w(\tau) - w(0)|^2 / (\eta\,\Delta_A)\). For \(\eta = 1\) this is the inequality "training time is at least the squared distance moved by the weights divided by the drop in training loss" of Seroussi, Alemi, Helias and Ringel [1], who also give the version with noise in terms of the Wasserstein-2 distance between weight distributions and the entropy production. Steps 1 and 2 of the proof alone give that inequality; the step through \(\nabla L_F\) is what is added here.</li>
+<li>With a worst-case sensitivity, Theorem 3 follows from that speed limit (Remark 3d).</li>
 <li>Limits on how fast the average of an observable can change, in terms of a thermodynamic cost, exist in stochastic thermodynamics, for example Ito and Dechant [2].</li>
 <li>The identity "entropy produced equals the drop in relative entropy to equilibrium" is classical. A general form is in Kolchinsky and Wolpert [3].</li>
 </ul>
-<p>New, as far as searches on 27 November 2026 found (the searches were not exhaustive): the application to relearning attacks on unlearned models. That is, taking the capability loss as the observable, reading the dissipation as what the attacker has available, and consequences A and B.</p>
+<p>New, as far as searches on 27 November 2026 found (the searches were not exhaustive): the application to relearning attacks on unlearned models. That is, taking the capability loss as the observable, reading the dissipation as what the attacker has available, and the consequences of Section 5.</p>
 
-<h2>8. Limits of these results</h2>
+<h2>9. Limits of these results</h2>
 
 <ul>
-<li>Results 1 and 2 are for plain gradient descent on the whole attack data set. They do not cover training on random subsets of the data, momentum, or the Adam rule.</li>
-<li>\(G\) is the sensitivity along the attacker's path. Measuring it at the released weights gives an estimate, not a bound.</li>
+<li>Theorems 1 and 2 are for plain gradient descent on the whole attack data set with a fixed learning rate. They do not cover training on random subsets of the data, momentum, or the Adam rule. Theorem 2 needs a learning rate below \(2/b\); (3) needs it at most \(1/b\).</li>
+<li>In (1) to (4), \(\Delta_A\), \(\Sigma\) and \(G\) are measured along the attack, so these are not guarantees in advance. (1') and (2') are guarantees in advance, at the price of a worst-case sensitivity over a ball and of \(M\) in place of \(\Delta_A\).</li>
 <li>The limits become loose for long attacks (Section 6).</li>
-<li>Result 3 assumes constant noise that is the same in every direction, and enough regularity for the integrations by parts.</li>
+<li>Theorem 3 assumes constant noise that is the same in every direction and the regularity hypothesis (H). It is a statement about averages, and it says nothing about the first instants of an attack that starts from one fixed set of weights (Remark 3b).</li>
 <li>Rewriting the same model with different weights changes \(\eta\), \(G\) and distances [4].</li>
-<li>\(\Delta_A\), \(\Sigma\) and \(G\) are measured along the attack, so (1) to (4) are not guarantees in advance. They hold for a fixed attack loss, a fixed learning rate and a fixed noise level.</li>
-<li>Checked by hand. Not checked numerically.</li>
 </ul>
 
 <h2>References</h2>
@@ -185,6 +216,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.25rem 0
 <li>S. Ito, A. Dechant. Stochastic time-evolution, information geometry and the Cramer-Rao Bound. <a href="https://arxiv.org/abs/1810.06832">arXiv 1810.06832</a>, 2018.</li>
 <li>A. Kolchinsky, D. H. Wolpert. Dependence of integrated, instantaneous, and fluctuating entropy production on the initial state in quantum and classical processes. Phys. Rev. E 104, 054107, 2021. <a href="https://arxiv.org/abs/2103.05734">arXiv 2103.05734</a>.</li>
 <li>D. Rosati, A. Carbo, A. Dadsetan, H. Huang, M. Young, S. Majumdar, F. Rudzicz, H. Sajjad. Removing Information Content Does Not Certify Tamper Resistance in Open-Weight Models. <a href="https://arxiv.org/abs/2610.09004">arXiv 2610.09004</a>, 2026.</li>
+<li>L. Ambrosio, N. Gigli, G. Savaré. Gradient Flows in Metric Spaces and in the Space of Probability Measures. Birkhäuser, 2005.</li>
 </ol>
 
 </div>
