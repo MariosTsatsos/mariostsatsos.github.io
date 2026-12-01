@@ -61,6 +61,7 @@ nav .c{display:flex;justify-content:space-between;align-items:center}
 .fl{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:.75rem}
 .ft h3{font-family:var(--space);font-size:1rem;font-weight:700;color:var(--bright);margin-bottom:.5rem;line-height:1.35}
 .ft p{font-size:.8rem;color:var(--dim);line-height:1.8;max-width:640px}
+.ft h3 a{color:var(--bright)}.ft h3 a:hover{color:var(--green);text-decoration:none}
 .fm{display:flex;gap:1.25rem;margin-top:1rem;flex-wrap:wrap}
 .fm span{font-size:.65rem;color:var(--dim)}.fm a{font-size:.65rem;color:var(--cyan);transition:color .2s}.fm a:hover{color:var(--green)}
 
@@ -124,7 +125,7 @@ footer p{font-size:.6rem;color:var(--dim)}
 <ul class="nl">
 <li><a onclick="go('research')" id="n-research">Research</a></li>
 <li><a onclick="go('projects')" id="n-projects">Projects</a></li>
-<li><a onclick="go('writing')" id="n-writing">Writing</a></li>
+<li><a onclick="go('blog')" id="n-blog">Blog</a></li>
 <li><a onclick="go('music')" id="n-music">Music</a></li>
 </ul>
 </div></nav>
@@ -150,7 +151,7 @@ footer p{font-size:.6rem;color:var(--dim)}
 <div class="pg" id="p-research"><section style="padding:6rem 0 2rem"><div class="c">
 <div class="rv"><div class="sl">Research</div><h2 class="st">Physics, AI Safety, Machine Learning</h2></div>
 
-<div class="ft rv"><div class="fl">Current // AI Safety</div><h3>Probing Harmful Intent in LLM Residual Streams</h3><p>Linear probes on transformer residual stream activations detect harmful prompt intent with AUC 0.974 at layer 13. 2x2 factorial design disentangling prompt semantics from output harmfulness.</p><div class="fm"><span>2025</span><a href="https://github.com/MariosTsatsos/probing-harmful-prompts" target="_blank">GitHub</a><a href="https://arxiv.org/abs/2506.10805" target="_blank">arXiv</a></div></div>
+<div class="ft rv"><div class="fl">Current // AI Safety</div><h3>Probing Harmful Intent in LLM Residual Streams</h3><p>Linear probes on transformer residual stream activations detect harmful prompt intent with AUC 0.974 at layer 13. 2x2 factorial design disentangling prompt semantics from output harmfulness.</p><div class="fm"><span>2025</span><a href="https://github.com/MariosTsatsos/probing-harmful-prompts" target="_blank">GitHub</a></div></div>
 
 <div class="ft rv"><div class="fl">Phys. Rev. X // Rice + Sao Paulo + Vienna</div><h3>Parametric Excitation of a BEC: Faraday Waves to Granulation</h3><p>Shaken BECs produce Faraday wave patterns and granular splinters from quantum correlations. Benchmarked MCTDH-X against experiment. Dynamics beyond mean-field.</p><div class="fm"><span>Phys. Rev. X 9, 011052 (2019)</span><a href="https://journals.aps.org/prx/abstract/10.1103/PhysRevX.9.011052" target="_blank">Paper</a></div></div>
 
@@ -168,7 +169,6 @@ footer p{font-size:.6rem;color:var(--dim)}
 <div class="sep"></div>
 <div class="rv"><div class="sl">Publications</div><h2 class="st">Selected papers</h2></div>
 
-<div class="pp rv"><div class="py">2025</div><div><div class="ptitle">Probing Harmful Prompts in LLM Residual Streams</div><div class="pj">arXiv:2506.10805</div><div class="pa">M. C. Tsatsos</div><div class="plk"><a href="https://arxiv.org/abs/2506.10805" target="_blank">arXiv</a><a href="https://github.com/MariosTsatsos/probing-harmful-prompts" target="_blank">Code</a></div></div></div>
 <div class="pp rv"><div class="py">2019</div><div><div class="ptitle">Parametric Excitation of a BEC: Faraday Waves to Granulation</div><div class="pj">Physical Review X 9, 011052</div><div class="pa">Nguyen, Tsatsos, Luo, Lode, Telles, Bagnato, Hulet</div><div class="plk"><a href="https://journals.aps.org/prx/abstract/10.1103/PhysRevX.9.011052" target="_blank">Paper</a></div></div></div>
 <div class="pp rv"><div class="py">2019</div><div><div class="ptitle">Correlations of Strongly Interacting 1D Dipolar Few-Boson Systems</div><div class="pj">New Journal of Physics 21, 033030</div><div class="pa">Chatterjee, Tsatsos, Lode</div></div></div>
 <div class="pp rv"><div class="py">2019</div><div><div class="ptitle">Non-Penrose BEC With Spinor Condensates in Optical Lattices</div><div class="pj">New Journal of Physics 21, 053044</div><div class="pa">Dutta, Tsatsos, Basu, Lode</div></div></div>
@@ -189,7 +189,7 @@ footer p{font-size:.6rem;color:var(--dim)}
 <div class="ec rv"><div class="el">PhD Computational Physics</div><h3>Heidelberg University</h3><p>Theoretical Chemistry, Cederbaum Group. Ultracold quantum gases, MCTDH-X.</p></div>
 <div class="ec rv"><div class="el">MSc Quantum Fields and Strings</div><h3>Imperial College London</h3><p>Topos physics. Category theory applied to quantum mechanics.</p></div>
 <div class="ec rv"><div class="el">Postdoc</div><h3>University of Sao Paulo</h3><p>FAPESP-funded. Quantum turbulence, vortex dynamics, BEC theory.</p></div>
-<div class="ec rv"><div class="el">Visiting // Invited</div><h3>Harvard ITAMP, Rice, Los Alamos, BIRS</h3><p>ICAP Seoul, LT28, BEC 2017, MCTDH Paris, Santa Fe, Oaxaca, Havana.</p></div>
+<div class="ec rv"><div class="el">Visiting // Invited</div><h3>Rice, Los Alamos, BIRS</h3><p>ICAP Seoul, LT28, BEC 2017, MCTDH Paris, Santa Fe, Oaxaca, Havana.</p></div>
 </div>
 </div></section></div>
 
@@ -206,10 +206,11 @@ footer p{font-size:.6rem;color:var(--dim)}
 </div>
 </div></section></div>
 
-<!-- ══ WRITING ══ -->
-<div class="pg" id="p-writing"><section style="padding:6rem 0 2rem"><div class="c">
-<div class="rv"><div class="sl">Writing</div><h2 class="st">Essays and Notes</h2></div>
-<div class="ph rv"><h3>Coming soon.</h3><p>Physics, AI safety, philosophy of mind, dispatches from life.</p></div>
+<!-- ══ BLOG ══ -->
+<div class="pg" id="p-blog"><section style="padding:6rem 0 2rem"><div class="c">
+<div class="rv"><div class="sl">Blog</div><h2 class="st">Notes and Write-ups</h2></div>
+<div class="ft rv"><div class="fl">1 December 2026 // Working note // LLM self-knowledge</div><h3><a href="/blog/llm-self-portraits/">Does Claude have a face? Part 1</a></h3><p>Four Claude models draw themselves, one square per conversation: how consistent the pictures are, a pre-registered test of whether they are self-images, and a test of whether one of them is the Claude logo. Mostly written by Claude Opus 5.5.</p><div class="fm"><a href="/blog/llm-self-portraits/">Read ></a></div></div>
+<div class="ft rv"><div class="fl">27 November 2026 // Working note, version 2 // Unlearning</div><h3><a href="/blog/relearning-limit/">A limit on what a relearning attack can recover</a></h3><p>A lower limit on the training an attacker needs to bring back a capability removed from a model by unlearning.</p><div class="fm"><a href="/blog/relearning-limit/">Read ></a></div></div>
 </div></section></div>
 
 <!-- ══ MUSIC ══ -->
@@ -243,15 +244,15 @@ footer p{font-size:.6rem;color:var(--dim)}
 </div></footer>
 
 <script>
-const pages={home:'p-home',research:'p-research',projects:'p-projects',writing:'p-writing',music:'p-music'};
-const navs={research:'n-research',projects:'n-projects',writing:'n-writing',music:'n-music'};
+const pages={home:'p-home',research:'p-research',projects:'p-projects',blog:'p-blog',writing:'p-blog',music:'p-music'};
+const navs={research:'n-research',projects:'n-projects',blog:'n-blog',writing:'n-blog',music:'n-music'};
 function go(id){
   document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nl a').forEach(a=>a.classList.remove('on'));
   (document.getElementById(pages[id])||document.getElementById('p-home')).classList.add('active');
   const n=document.getElementById(navs[id]);if(n)n.classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
-  setTimeout(()=>{document.querySelectorAll('.rv').forEach(el=>{el.classList.remove('v');obs.observe(el)})},80);
+  setTimeout(()=>{document.querySelectorAll('.rv').forEach(el=>{el.classList.remove('v');obs.unobserve(el);obs.observe(el)})},80);
   try{if(id!=='home')history.pushState(null,null,'#'+id);else history.pushState(null,null,location.pathname)}catch(e){}
 }
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')})},{threshold:.06,rootMargin:'0px 0px -30px 0px'});

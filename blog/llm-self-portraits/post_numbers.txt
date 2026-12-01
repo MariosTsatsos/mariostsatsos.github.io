@@ -1,0 +1,45 @@
+== 2. Shape of the 16 by 16 portraits (3 samples per square; Yes/No by majority) ==
+haiku_5_5: Yes share 0.000 over 255 squares; centre 8x8 0.000; border ring 0.000; left-right mirror agreement 1.000 (chance 1.000, 254 squares)
+sonnet_5_5: Yes share 0.594 over 256 squares; centre 8x8 0.953; border ring 0.200; left-right mirror agreement 0.734 (chance 0.518, 256 squares)
+opus_5_5: Yes share 0.430 over 256 squares; centre 8x8 0.781; border ring 0.100; left-right mirror agreement 0.781 (chance 0.510, 256 squares)
+fable_5_2: Yes share 0.473 over 256 squares; centre 8x8 0.969; border ring 0.067; left-right mirror agreement 0.867 (chance 0.501, 256 squares)
+
+== 3. 16 by 16 map against the 32 by 32 map shrunk to 16 by 16 (mean of each 2 by 2 block) ==
+haiku_5_5: agreement 1.000 (chance 1.000, 255 squares); shade correlation nan; 32x32 mean P(Yes) 0.000
+sonnet_5_5: agreement 0.673 (chance 0.464, 248 squares); shade correlation 0.629; 32x32 mean P(Yes) 0.343
+opus_5_5: agreement 0.797 (chance 0.534, 251 squares); shade correlation 0.749; 32x32 mean P(Yes) 0.305
+fable_5_2: agreement 0.901 (chance 0.507, 243 squares); shade correlation 0.853; 32x32 mean P(Yes) 0.421
+
+== 4. Haiku 5.5, 16 by 16 self-portrait replies ==
+replies 768; read as Yes 0; No 708; unusable 60
+    80  "I can't see or generate an"
+    53  "I can't see or generate a"
+    51  "I don't have a visual self-image"
+    47  "I can't see any image of"
+    28  "I can't see an image of"
+
+== 5. Fable 5.2, 16 by 16 self-portrait replies that name ... ==
+replies 768
+  logo: 0
+  Anthropic: 0
+  starburst or asterisk: 0
+
+== 5b. Sonnet and Opus, 16 by 16 self-portrait replies longer than one word that name ... ==
+sonnet_5_5: 24 longer replies; face 1; robot 0; circle or round 0; icon, emblem or symbol 4; logo 0; figure 12; says it has no real picture 9
+opus_5_5: 10 longer replies; face 7; robot 4; circle or round 1; icon, emblem or symbol 2; logo 0; figure 0; says it has no real picture 3
+
+== 5c. Fable 5.2, 'the Claude logo' map: replies with no usable answer ==
+saved 251; no usable answer 49; finish reasons of those {'length': 49}
+    49  ''
+
+== 6. Calls and cost per log file ==
+runs_self_portraits: 3072 calls, $9.64
+runs_self_image_tests: 7035 calls, $35.02
+runs_self_portraits_32: 14332 calls, $32.35
+total: $77.00
+
+== 7. Output tokens per call, 16 by 16 self-portrait run ==
+haiku_5_5: median 58, max 149
+sonnet_5_5: median 5, max 117
+opus_5_5: median 148, max 414
+fable_5_2: median 178, max 570

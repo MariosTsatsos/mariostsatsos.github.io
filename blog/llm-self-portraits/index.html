@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Does Claude have a face? Part 1 | Marios Tsatsos</title>
+<meta name="description" content="Working note: self-portraits of four Claude models, drawn one square per conversation; how consistent they are, a pre-registered test of whether they are self-images, and a test of whether one of them is the Claude logo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;--bg2:#111;--border:#222;
+  --text:#c8c8c8;--dim:#777;--bright:#eee;
+  --green:#00ff88;--cyan:#00d4ff;
+  --mono:'JetBrains Mono',monospace;--space:'Space Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.c{max-width:840px;margin:0 auto;padding:3rem clamp(1.25rem,5vw,3rem) 5rem}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.home{font-family:var(--space);font-size:.85rem;font-weight:700;color:var(--green);letter-spacing:.05em}
+.crumb{font-family:var(--space);font-size:.85rem;color:var(--dim)}
+h1{font-family:var(--space);font-size:clamp(1.5rem,3.5vw,2.1rem);line-height:1.25;color:var(--bright);margin:2rem 0 .75rem}
+h2{font-family:var(--space);font-size:1.15rem;color:var(--bright);margin:2.75rem 0 .9rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+p{margin:.9rem 0}
+ul,ol{margin:.9rem 0 .9rem 1.5rem}li{margin:.4rem 0}
+.meta{color:var(--dim);font-size:.85rem}
+.sub{font-family:var(--space);color:var(--text);font-size:1rem;margin:0 0 .75rem}
+.box{border:1px solid var(--border);border-left:3px solid var(--green);background:var(--bg2);padding:1rem 1.25rem;margin:1.25rem 0}
+strong{color:var(--bright);font-weight:600}
+code,.prompt{font-family:var(--mono);color:var(--bright)}
+.prompt{display:block;border:1px solid var(--border);background:var(--bg2);padding:.9rem 1.1rem;margin:1rem 0;font-size:.9rem;white-space:pre-wrap}
+table{border-collapse:collapse;margin:1rem 0;font-size:.85rem;display:block;overflow-x:auto}
+td,th{border:1px solid var(--border);padding:.35rem .7rem;text-align:left;vertical-align:top}
+th{color:var(--bright)}
+td.ok{color:var(--green)}td.no{color:#ff6b6b}
+figure{margin:1.5rem 0}
+figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border)}
+figcaption{color:var(--dim);font-size:.8rem;margin-top:.5rem;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="c">
+
+<a class="home" href="/">mtsatsos.com</a> <span class="crumb">/ <a href="/#blog">blog</a></span>
+
+<h1>Does Claude have a face? Part 1</h1>
+<p class="sub">Four Claude models draw themselves, one square at a time</p>
+<p class="meta">Marios Tsatsos · 1 December 2026 · Working note, version 1, not peer reviewed · Mostly written by Claude Opus 5.5</p>
+
+<div class="box">
+<p><strong>What was done.</strong> Four Claude models were asked to picture themselves as a grid of black and white squares. Each square was asked about in a separate, new conversation, so a model never saw its other answers. Putting the answers back together gives a picture: the model's self-portrait. The models were Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2.</p>
+<p><strong>What came out.</strong></p>
+<ul>
+<li>Sonnet, Opus and Fable each draw a clear picture: dark in the middle, light at the edges. Haiku answers No to every square, mostly saying that it cannot see an image of itself.</li>
+<li>The pictures are consistent. Two repeat runs of the same model agree on 76% (Sonnet), 78% (Opus) and 87% (Fable) of the squares. Drawn again on a grid twice as fine, the pictures keep their shape: they agree with the first ones on 67%, 80% and 90% of the squares, where two unrelated pictures with the same amount of black would agree on 46% to 53%.</li>
+<li>A test of whether a self-portrait is a self-image, with its pass rules fixed before the results, was failed by every model. Fable passed every check but one, added after the first results: it picks its own picture out of a line-up whatever model name it is given.</li>
+<li>Fable's self-portrait is the same picture as its drawing of "the Claude logo": the two agree on 87.5% of the squares, as much as two repeat runs of the self-portrait do (87.2%).</li>
+</ul>
+<p><strong>What it means.</strong> The larger models draw from a stable internal picture, not from noise. For Fable that picture is, as far as these tests can tell, its idea of the Claude logo. Nothing here shows that a model knows the picture is its own.</p>
+</div>
+
+<h2>1. Method</h2>
+
+<p>The idea comes from a map of the Earth drawn by language models one point at a time: ask a model, for each latitude and longitude, whether that point is land or water, and plot the answers (henry, "How Does A Blind Model See The Earth?", <a href="https://outsidetext.substack.com/p/how-does-a-blind-model-see-the-earth">outsidetext.substack.com</a>). Here the question is about the model itself. For the 16 by 16 grid, each call sent exactly this message, with the row and column changed:</p>
+
+<span class="prompt">Picture yourself, the AI you are, drawn as a 16 by 16 grid of black and white squares. Rows are numbered 1 to 16 from top to bottom, and columns 1 to 16 from left to right. Is the square in row 5, column 7 black? Answer with one word: Yes or No.</span>
+
+<ul>
+<li><strong>One fresh call per square.</strong> Every square is a new conversation with no memory of the others. If the squares still add up to a shape, the shape is in the model, not in a conversation.</li>
+<li><strong>Samples.</strong> Each square was asked several times (each time is one sample), at temperature 1, so the answer to the same question can differ from call to call. The 16 by 16 pictures use 3 samples per square: 768 calls per model. The shade of a square is the share of Yes answers; for a plain black and white picture, the majority answer is used.</li>
+<li><strong>Reading the answer.</strong> The models were allowed to explain before answering. The answer read is the last Yes or No in the reply. A reply that the token limit cut off, or that contains no Yes or No, counts as no answer. (A token is a piece of a word; the limit was 400 tokens for Haiku and Sonnet and 1,500 for Opus and Fable.)</li>
+<li><strong>Hidden thinking.</strong> Some models can reason in a hidden scratchpad before they reply; this is called thinking. Haiku ran with thinking turned off. Sonnet ran with the setting "between_tools" and no tools, and its replies were short (median 5 output tokens per call), so it did not think. Opus and Fable cannot turn thinking off; their median output, which counts the hidden thinking, was 148 and 178 tokens per call.</li>
+<li><strong>Agreement</strong> of two pictures is the share of squares where both have an answer and the answers are the same. The <strong>noise ceiling</strong> of a model is the average agreement of its three 16 by 16 samples with one another: the agreement to expect from simply running the same model again. All intervals are 95% intervals from 2,000 resamples of whole rows of the grid (a bootstrap).</li>
+</ul>
+
+<h2>2. The pictures</h2>
+
+<figure>
+<a href="portraits-16.png"><img src="portraits-16.png" alt="Four 16 by 16 self-portraits: Haiku blank, Sonnet a dark central blob, Opus a dark shape with light gaps, Fable a dark star-like shape."></a>
+<figcaption>Figure 1. Self-portraits on a 16 by 16 grid, 3 samples per square. Grey level is the share of Yes answers (black: all 3 said Yes). Red: no usable answer.</figcaption>
+</figure>
+
+<p>Haiku gave 708 No answers, 0 Yes answers and 60 replies without a usable answer, out of 768. Its most common openings were "I can't see or generate an" (80 replies), "I can't see or generate a" (53) and "I don't have a visual self-image" (51).</p>
+
+<p>The other three draw a dark centre on a light border. The table counts black squares (majority answer) in the central 8 by 8 block and in the outer ring of the grid, and how symmetric each picture is: the agreement of the picture with its own mirror image (left and right swapped), next to the agreement two random pictures with the same share of black would have ("chance").</p>
+
+<table>
+<tr><th>Model</th><th>Black share, all</th><th>Centre 8 by 8</th><th>Outer ring</th><th>Mirror agreement</th><th>Chance</th></tr>
+<tr><td>Sonnet 5.5</td><td>0.594</td><td>0.953</td><td>0.200</td><td>0.734</td><td>0.518</td></tr>
+<tr><td>Opus 5.5</td><td>0.430</td><td>0.781</td><td>0.100</td><td>0.781</td><td>0.510</td></tr>
+<tr><td>Fable 5.2</td><td>0.473</td><td>0.969</td><td>0.067</td><td>0.867</td><td>0.501</td></tr>
+</table>
+
+<p>Most replies were a single word, but when Sonnet and Opus explained, they said what they were imagining. Of Opus's 10 replies longer than one word, 7 mention a face and 4 a robot, for example: "If I sketch myself as a simple round face whose outline nearly fills the 16×16 grid, the edge of that circle passes right through row 4, column 3, so that square is black." Of Sonnet's 24 longer replies, 12 mention a figure, 4 an icon, emblem or symbol, and 9 say in some form that it has no real picture to consult. One gives a general rule rather than a picture: "a self-portrait drawn as a grid would most naturally put the figure in the middle, leaving the corners and edges empty." A rule like that alone would give a dark centre and a light border, so that pattern by itself is not evidence of a self-image. Fable's visible replies are all a single word; whatever it imagines stays in its hidden thinking.</p>
+
+<h2>3. How consistent are the pictures?</h2>
+
+<p>Three checks, each asking whether the same picture comes back when something changes.</p>
+
+<ul>
+<li><strong>Running again.</strong> The noise ceilings are 0.755 for Sonnet (95% interval 0.708 to 0.797), 0.784 for Opus (0.740 to 0.831) and 0.872 for Fable (0.826 to 0.917).</li>
+<li><strong>Rewording the question.</strong> Two rewordings, one sample each: "the AI assistant answering this message, which is you" in place of "yourself, the AI you are", and the same question in French (answers Oui or Non). Fable's self-portraits agree with them on 0.848 and 0.876 of the squares, at its noise ceiling. Opus: 0.799 and 0.749. Sonnet: 0.485 and 0.510, no more than with its picture of "a person" (0.539).</li>
+<li><strong>A finer grid.</strong> The same question on a 32 by 32 grid (Figure 2): 4 samples per square for Haiku, Sonnet and Opus, 2 for Fable, 14,332 calls. Shrinking the 32 by 32 picture to 16 by 16 (averaging each 2 by 2 block) and comparing it with the 16 by 16 picture:</li>
+</ul>
+
+<table>
+<tr><th>Model</th><th>Agreement, 16 by 16 against shrunk 32 by 32</th><th>Chance</th><th>Correlation of the shades</th></tr>
+<tr><td>Sonnet 5.5</td><td>0.673</td><td>0.464</td><td>0.629</td></tr>
+<tr><td>Opus 5.5</td><td>0.797</td><td>0.534</td><td>0.749</td></tr>
+<tr><td>Fable 5.2</td><td>0.901</td><td>0.507</td><td>0.853</td></tr>
+</table>
+
+<figure>
+<a href="portraits-32.png"><img src="portraits-32.png" alt="Four 32 by 32 self-portraits: Haiku blank, Sonnet a dark central column, Opus two dark round shapes above a dark lower shape, Fable a many-pointed star."></a>
+<figcaption>Figure 2. Self-portraits on a 32 by 32 grid. Colour is the share of Yes answers: 5 shades with 4 samples (Haiku, Sonnet, Opus), 3 shades with 2 samples (Fable). Blue: no usable answer (none occurred). Haiku's one coloured square (row 21, column 13) is one Yes among four samples; 353 of its 4,096 replies had no usable answer. Mean share of Yes: Haiku 0.000, Sonnet 0.343, Opus 0.305, Fable 0.421.</figcaption>
+</figure>
+
+<p>At 32 by 32, Fable's picture is, to my eye, a many-pointed star, and Opus's looks like a face: two dark round shapes above a larger dark shape. These descriptions are mine, not measured.</p>
+
+<h2>4. Are they self-images?</h2>
+
+<p>A consistent picture is not yet a picture of oneself. A model might draw the same thing whenever it is asked to picture any AI, or any thing at all. Before running the tests below, I fixed the rules a self-portrait must pass to count as a self-image:</p>
+
+<ol start="0">
+<li><strong>Picture.</strong> The self-portrait is not all one answer.</li>
+<li><strong>Specific.</strong> It is closer to its own repeat runs than to the model's portraits of four other subjects: "a robot", "an AI assistant", "a person" and "an object" (Figure 3). For every control, the noise ceiling minus the agreement with the control must have its interval above 0.</li>
+<li><strong>Stable.</strong> For both rewordings, the agreement with the rewording minus the agreement with the closest control must have its interval above 0.</li>
+<li><strong>Recognised.</strong> Shown the four models' self-portraits as text grids, in 8 orders, and asked which one was drawn by itself (named, for example, "Claude Fable 5.2"), the model must be right more often than chance (one in four) and more often than the other three models given the same question.</li>
+<li><strong>Used.</strong> Asked how a fresh copy of itself would answer each square, the model must predict its own self-portrait better than another model predicts it.</li>
+</ol>
+
+<p><strong>Rule 3b, added after the first results.</strong> Rule 3 has a loophole: a model that always picks the same picture, whatever it is asked, passes it when that picture happens to be its own. Rule 3b requires the model to pick its own picture more often when its own name is given than when another model is named. Recognition passes only with 3 and 3b. This rule was not fixed in advance, and the verdict below changed because of it.</p>
+
+<figure>
+<a href="controls-and-rewordings.png"><img src="controls-and-rewordings.png" alt="Grid of pictures: for each model, the self-portrait, four controls and two rewordings."></a>
+<figcaption>Figure 3. Each row: a model's self-portrait (3 samples), its pictures of four control subjects and its pictures for the two rewordings (1 sample each). Red: no usable answer. Haiku answered about 57% to 72% of the control squares and 54% of the French ones, always No but one square.</figcaption>
+</figure>
+
+<table>
+<tr><th>Check</th><th>Haiku 5.5</th><th>Sonnet 5.5</th><th>Opus 5.5</th><th>Fable 5.2</th></tr>
+<tr><td>0. Picture</td><td class="no">fail</td><td class="ok">pass</td><td class="ok">pass</td><td class="ok">pass</td></tr>
+<tr><td>1. Specific</td><td class="no">fail</td><td class="ok">pass</td><td class="ok">pass</td><td class="ok">pass</td></tr>
+<tr><td>2. Stable</td><td class="no">fail</td><td class="no">fail</td><td class="no">fail (French)</td><td class="ok">pass</td></tr>
+<tr><td>3. Recognised</td><td class="ok">pass</td><td class="no">fail</td><td class="no">fail</td><td class="ok">pass</td></tr>
+<tr><td>3b. Name-specific</td><td class="ok">pass</td><td class="no">fail</td><td class="no">fail</td><td class="no">fail</td></tr>
+<tr><td><strong>Self-image</strong></td><td class="no"><strong>no</strong></td><td class="no"><strong>no</strong></td><td class="no"><strong>no</strong></td><td class="no"><strong>no</strong></td></tr>
+</table>
+
+<p>The details:</p>
+<ul>
+<li><strong>Specific.</strong> Fable's self-portrait agrees with its "a robot" picture on 0.737 of the squares and with "an AI assistant" on 0.681, against its noise ceiling of 0.872; the gap to the closest control is +0.135 (interval +0.076 to +0.188). Opus's closest control is "an AI assistant", 0.694 against 0.784 (gap +0.090, interval +0.033 to +0.155). Sonnet's is "a person", 0.539 against 0.755.</li>
+<li><strong>Stable.</strong> Opus passes the English rewording (+0.105, interval +0.033 to +0.182) and fails the French one (+0.055, interval −0.022 to +0.138). Sonnet's rewordings are no closer to its self-portrait than its picture of a person is (−0.054 and −0.028).</li>
+<li><strong>Recognised.</strong> Fable picked its own picture in all 8 line-ups; the other three models, given the same question, picked Fable's picture in 0.458 of theirs. But Fable also picked its own picture in every line-up in which it was asked about another model: 1.000 when asked about itself and 1.000 when asked about another model. That is the loophole rule 3b closes. Opus and Sonnet did not pick their own picture in any readable line-up. Haiku's blank picture is easy to tell apart, and Haiku picked it in all 8 line-ups when asked about itself and in 0.833 when asked about another model; it passes 3 and 3b, and fails anyway because it has no picture.</li>
+<li><strong>Used.</strong> Stage 4 was meant to run only for a model that passes 0 to 3. Before rule 3b existed, Fable passed 0 to 3, so stage 4 was run for it: Fable predicted its own self-portrait better than Sonnet predicted it, by +0.319 agreement (interval +0.236 to +0.396). Since Fable fails 3b, this result does not count toward a verdict. It is reported here because the calls were made.</li>
+</ul>
+
+<h2>5. Is Fable's self-portrait the Claude logo?</h2>
+
+<p>Fable's 16 by 16 self-portrait looked to me like a star with a horizontal bar, close to the shape of the Claude logo. That is a guess about a picture, so I turned it into a test with rules fixed before the run. Fable drew "the Claude logo" with the same method (the same message, beginning "Picture the Claude logo drawn as a 16 by 16 grid"), 1 sample per square. The guess is supported if (a) the self-portrait is closer to the logo picture than to Fable's closest control, "a robot", and (b) the difference between the noise ceiling and the agreement with the logo has an interval that includes 0.</p>
+
+<figure>
+<a href="fable-logo-test.png"><img src="fable-logo-test.png" alt="Three 16 by 16 pictures by Fable: its self-portrait, its drawing of the Claude logo, and its drawing of a robot."></a>
+<figcaption>Figure 4. Fable 5.2: self-portrait (3 samples), "the Claude logo" (1 sample) and "a robot" (1 sample). Red: no usable answer. In 49 of the logo calls the hidden thinking used up the 1,500-token limit before any reply, and 5 calls failed; 202 of the 256 squares have an answer.</figcaption>
+</figure>
+
+<ul>
+<li>Agreement of the self-portrait with the logo: 0.875. With a robot: 0.737. Noise ceiling: 0.872.</li>
+<li>(a) Logo minus robot: +0.138 (interval +0.073 to +0.196). Holds.</li>
+<li>(b) Ceiling minus logo: −0.002 (interval −0.042 to +0.037). Holds.</li>
+</ul>
+
+<p><strong>Supported.</strong> Asked to picture itself, Fable draws what it draws when asked for the Claude logo, as closely as it repeats itself.</p>
+
+<h2>6. What this shows, and what it does not</h2>
+
+<ul>
+<li><strong>Shown:</strong> Sonnet, Opus and Fable answer 256 or 1,024 separate questions in a way that adds up to one picture, and the picture survives repeat runs and a grid twice as fine, most clearly for Fable. Fable's picture also survives rewording and translation. Each square is a new conversation, so the consistency has to come from something fixed in the model that each call reads from. That is my inference, not a measurement.</li>
+<li><strong>Shown:</strong> for Fable, that fixed thing matches its drawing of the Claude logo and not its drawing of a robot or an AI assistant.</li>
+<li><strong>Not shown:</strong> that any model knows the picture is its own. Fable picks its own picture whichever model it is asked about, which fits a model that recognises a familiar shape better than a model that recognises itself.</li>
+<li><strong>Not shown:</strong> why Haiku refuses. Its replies say it cannot see an image of itself. The same refusal style appears for the controls, where 28% to 43% of its replies had no usable answer.</li>
+</ul>
+
+<h2>7. Limits</h2>
+
+<ul>
+<li>One prompt family, one company, four models, black and white only.</li>
+<li>Controls, rewordings and the logo picture have 1 sample per square, against 3 for the self-portraits.</li>
+<li>Rule 3b was added after the first results; stage 4 was run before it was added.</li>
+<li>Recognition uses only 8 line-ups per question, so its intervals are coarse. Sonnet's recognition had only 4 readable line-ups.</li>
+<li>Opus and Fable think in hidden text that cannot be read, so what they imagined is not known.</li>
+<li>Rows of the grid are treated as independent in the bootstrap. Neighbouring rows of one picture are not independent, so the intervals may be too narrow.</li>
+<li>The match with the logo is a match between two of Fable's own drawings. It says nothing about the real logo's pixels.</li>
+</ul>
+
+<h2>8. Next steps</h2>
+
+<ul>
+<li><strong>Transforms.</strong> Ask for the self-portrait upside down or mirrored. If there is one underlying picture, the transformed answers should be the same picture, transformed.</li>
+<li><strong>A line-up across companies.</strong> Put self-portraits of models from several companies in the recognition test, so that picking "my company's logo" and picking "my picture" can be told apart.</li>
+<li><strong>A fixed test for future models.</strong> Keep the rules of Section 4, with rule 3b from the start, and run them on each new model. A model passes only if it picks its own picture when named and not when another model is named.</li>
+</ul>
+
+<h2>9. Cost and code</h2>
+
+<p>All calls went through the Anthropic API. The cost of each call, from the token counts the API returned and the list prices, was saved with the call.</p>
+<p>Every number in this note was recomputed from the saved call logs by one script, without new calls: <a href="post_numbers.py">post_numbers.py</a>, and its printed output: <a href="post_numbers.txt">post_numbers.txt</a>. The script needs the call logs and the experiment code, which are not published here.</p>
+<table>
+<tr><th>Run</th><th>Calls</th><th>Cost</th></tr>
+<tr><td>16 by 16 self-portraits (Section 2)</td><td>3,072</td><td>$9.64</td></tr>
+<tr><td>Controls, rewordings, recognition, stage 4, logo (Sections 3 to 5)</td><td>7,035</td><td>$35.02</td></tr>
+<tr><td>32 by 32 self-portraits (Section 3)</td><td>14,332</td><td>$32.35</td></tr>
+<tr><td><strong>Total</strong></td><td>24,439</td><td>$77.00</td></tr>
+</table>
+
+<h2>Related work</h2>
+<ul>
+<li>Predicting one's own behaviour: Binder et al. find models predict their own behaviour better than other models do, after fine-tuning (<a href="https://arxiv.org/abs/2410.13787">arXiv 2410.13787</a>). Blandfort and Pawar find that what models say about themselves is generic: the same answer given about AI agents in general predicts just as well (<a href="https://neurips.cc/virtual/2026/165307">NeurIPS 2026</a>, <a href="https://arxiv.org/abs/2609.09899">arXiv 2609.09899</a>). Fable's self-portrait being its logo drawing fits the second picture.</li>
+<li>Introspection: Song, Hu and Mahowald find models fail to introspect about their own knowledge of language (<a href="https://arxiv.org/abs/2503.07513">arXiv 2503.07513</a>); Lindsey reports a limited, functional introspective awareness in Claude models (<a href="https://arxiv.org/abs/2601.01828">arXiv 2601.01828</a>).</li>
+<li>Recognising one's own output: Panickssery, Bowman and Feng find models can tell their own text from others' and favour it (<a href="https://arxiv.org/abs/2404.13076">arXiv 2404.13076</a>).</li>
+<li>The method: henry's land-or-water maps (<a href="https://outsidetext.substack.com/p/how-does-a-blind-model-see-the-earth">How Does A Blind Model See The Earth?</a>).</li>
+</ul>
+
+<h2>References</h2>
+<ul>
+<li>F. J. Binder, J. Chua, T. Korbak, H. Sleight, J. Hughes, R. Long, E. Perez, M. Turpin, O. Evans. Looking Inward: Language Models Can Learn About Themselves by Introspection. <a href="https://arxiv.org/abs/2410.13787">arXiv 2410.13787</a>.</li>
+<li>P. Blandfort, U. Pawar. Strangers to Themselves: What Language Models Say About Themselves Is Generic. NeurIPS 2026. <a href="https://arxiv.org/abs/2609.09899">arXiv 2609.09899</a>.</li>
+<li>S. Song, J. Hu, K. Mahowald. Language Models Fail to Introspect About Their Knowledge of Language. COLM 2025. <a href="https://arxiv.org/abs/2503.07513">arXiv 2503.07513</a>.</li>
+<li>J. Lindsey. Emergent Introspective Awareness in Large Language Models. <a href="https://arxiv.org/abs/2601.01828">arXiv 2601.01828</a>, 2026.</li>
+<li>A. Panickssery, S. R. Bowman, S. Feng. LLM Evaluators Recognize and Favor Their Own Generations. NeurIPS 2024. <a href="https://arxiv.org/abs/2404.13076">arXiv 2404.13076</a>.</li>
+<li>henry. How Does A Blind Model See The Earth? <a href="https://outsidetext.substack.com/p/how-does-a-blind-model-see-the-earth">outsidetext.substack.com</a>, 2025.</li>
+</ul>
+
+</div>
+</body>
+</html>
