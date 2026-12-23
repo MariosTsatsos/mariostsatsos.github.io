@@ -6,7 +6,7 @@
 <div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
 <div class="frame"><nav class="side">
 <h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
-<h3>Entries</h3><ul><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/active-learning.html">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
 <h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
 </nav>
 <main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/rehearsal-and-replay.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/rehearsal-and-replay.md">History</a></div><h1 class="title">Rehearsal and replay</h1><div class="sub">From the CoLearning Wiki</div>
@@ -40,6 +40,7 @@
 <li><strong>Cost.</strong> Recording the data of every task in an episodic memory and replaying them needs an amount of stored memories proportional to the number of tasks. Kirkpatrick et al. call this impractical for large numbers of tasks.&#8288;<sup id="fnref:k17-3521"><a class="footnote-ref" href="#fn:k17-3521">2</a></sup></li>
 <li><strong>Experience replay in reinforcement learning.</strong> It lets learning in the DQN be based on interleaved and uncorrelated experiences. The EWC agent of Kirkpatrick et al. has memory on two timescales: experience replay over short timescales and <a href="elastic-weight-consolidation.html">EWC</a> over longer ones.&#8288;<sup id="fnref:k17-3524"><a class="footnote-ref" href="#fn:k17-3524">3</a></sup></li>
 <li><strong>Large language models.</strong> Ibrahim et al. report that replay of previous data, combined with learning rate re-warming and re-decaying, is sufficient to match full re-training from scratch.&#8288;<sup id="fnref:i24"><a class="footnote-ref" href="#fn:i24">4</a></sup></li>
+<li><strong>With large models.</strong> Gwern argues that a small amount of replay, together with overparameterised models, largely solves catastrophic forgetting.&#8288;<sup id="fnref:ga-catastrophic-forgetting"><a class="footnote-ref" href="#fn:ga-catastrophic-forgetting">5</a></sup></li>
 </ul>
 <h2 id="see-also">See also</h2>
 <ul>
@@ -47,6 +48,7 @@
 <li><a href="joint-training.html">Joint training</a></li>
 <li><a href="continual-learning.html">Continual learning</a></li>
 <li><a href="elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li>
+<li><a href="over-parameterisation.html">Over-parameterisation</a></li>
 </ul>
 <h2 id="added-by-claude">Added by Claude</h2>
 <p>Everything in this section is Claude's and does not come from the sources.</p>
@@ -71,6 +73,9 @@
 <li id="fn:i24">
 <p>Ibrahim et al. (2024), abstract. <a href="https://arxiv.org/abs/2403.08763">arXiv:2403.08763</a>&#160;<a class="footnote-backref" href="#fnref:i24" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
+<li id="fn:ga-catastrophic-forgetting">
+<p>Gwern, "Guardian Angels", section "Catastrophic Forgetting". <a href="https://gwern.net/guardian-angel#catastrophic-forgetting">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-catastrophic-forgetting" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
 </ol>
 </div>
 <h2 id="sources">Sources</h2>
@@ -78,6 +83,7 @@
 <li><a href="../references.html#wikipedia-ci">Wikipedia-CI</a>: Wikipedia, "Catastrophic interference", version last edited on 27 November 2026. <a href="https://en.wikipedia.org/w/index.php?title=Catastrophic_interference&amp;oldid=1388210478">Version read</a></li>
 <li><a href="../references.html#kirkpatrick2017">Kirkpatrick2017</a>: Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a></li>
 <li><a href="../references.html#ibrahim2024">Ibrahim2024</a>: Ibrahim et al. (2024), "Simple and Scalable Strategies to Continually Pre-train Large Language Models" (abstract only). <a href="https://arxiv.org/abs/2403.08763">arXiv:2403.08763</a></li>
+<li><a href="../references.html#gwern-ga">Gwern-GA</a>: Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. <a href="https://gwern.net/guardian-angel">gwern.net/guardian-angel</a></li>
 </ul>
 <p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
 </main></div>

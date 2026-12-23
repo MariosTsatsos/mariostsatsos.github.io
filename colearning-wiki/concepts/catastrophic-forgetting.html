@@ -6,7 +6,7 @@
 <div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
 <div class="frame"><nav class="side">
 <h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
-<h3>Entries</h3><ul><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/active-learning.html">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
 <h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
 </nav>
 <main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/catastrophic-forgetting.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/catastrophic-forgetting.md">History</a></div><h1 class="title">Catastrophic forgetting</h1><div class="sub">From the CoLearning Wiki</div>
@@ -97,6 +97,7 @@
 <ul>
 <li><a href="on-policy-and-off-policy-learning.html">On-policy learning</a> has been argued to reduce or prevent catastrophic forgetting. Piskorz et al. cite Shenfeld et al. (2025), Chen et al. (2025) and Shenfeld et al. (2026) for this claim.&#8288;<sup id="fnref:p26-1"><a class="footnote-ref" href="#fn:p26-1">13</a></sup></li>
 <li>In their controlled distillation comparison, on-policy rollouts gave no consistent advantage in forgetting, and "learning rate largely governs forgetting and sparsity".&#8288;<sup id="fnref:p26-6"><a class="footnote-ref" href="#fn:p26-6">14</a></sup></li>
+<li>Gwern argues that the problem is largely solved by a small amount of replay together with <a href="over-parameterisation.html">overparameterised</a> models.&#8288;<sup id="fnref:ga-catastrophic-forgetting"><a class="footnote-ref" href="#fn:ga-catastrophic-forgetting">15</a></sup></li>
 </ul>
 <h2 id="biology">Biology</h2>
 <ul>
@@ -113,6 +114,8 @@
 <li><a href="knowledge-distillation.html">Knowledge distillation</a></li>
 <li><a href="on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li>
 <li><a href="machine-unlearning.html">Machine unlearning</a></li>
+<li><a href="over-parameterisation.html">Over-parameterisation</a></li>
+<li><a href="dynamic-evaluation.html">Dynamic evaluation</a></li>
 </ul>
 <h2 id="added-by-claude">Added by Claude</h2>
 <p>Everything in this section is Claude's and does not come from the sources.</p>
@@ -170,6 +173,9 @@
 <li id="fn:p26-6">
 <p>Piskorz et al. (2026), p. 6. <a href="https://arxiv.org/pdf/2609.35259v1#page=6">arXiv:2609.35259v1, page 6</a>&#160;<a class="footnote-backref" href="#fnref:p26-6" title="Jump back to footnote 14 in the text">&#8617;</a></p>
 </li>
+<li id="fn:ga-catastrophic-forgetting">
+<p>Gwern, "Guardian Angels", section "Catastrophic Forgetting". <a href="https://gwern.net/guardian-angel#catastrophic-forgetting">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-catastrophic-forgetting" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
 </ol>
 </div>
 <h2 id="sources">Sources</h2>
@@ -178,6 +184,7 @@
 <li><a href="../references.html#kirkpatrick2017">Kirkpatrick2017</a>: Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a></li>
 <li><a href="../references.html#lihoiem2018">LiHoiem2018</a>: Li and Hoiem (2018), "Learning without Forgetting". <a href="https://arxiv.org/abs/1606.09282v3">arXiv:1606.09282v3</a></li>
 <li><a href="../references.html#piskorz2026">Piskorz2026</a>: Piskorz et al. (2026), "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics". <a href="https://arxiv.org/abs/2609.35259v1">arXiv:2609.35259v1</a></li>
+<li><a href="../references.html#gwern-ga">Gwern-GA</a>: Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. <a href="https://gwern.net/guardian-angel">gwern.net/guardian-angel</a></li>
 </ul>
 <p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
 </main></div>

@@ -6,7 +6,7 @@
 <div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
 <div class="frame"><nav class="side">
 <h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
-<h3>Entries</h3><ul><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/active-learning.html">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
 <h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
 </nav>
 <main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/continual-learning.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/continual-learning.md">History</a></div><h1 class="title">Continual learning</h1><div class="sub">From the CoLearning Wiki</div>
@@ -42,10 +42,11 @@
 <li><a href="rehearsal-and-replay.html">Rehearsal and replay</a>: retrain on earlier data, or on stand-ins for them.</li>
 <li><a href="elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a>: slow down learning on the weights that matter for earlier tasks.</li>
 <li><a href="learning-without-forgetting.html">Learning without Forgetting (LwF)</a>: keep the old outputs fixed on the new data.</li>
+<li><a href="dynamic-evaluation.html">Dynamic evaluation</a>: keep training on new data while the model is in use.&#8288;<sup id="fnref:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">4</a></sup></li>
 </ul>
 <h2 id="neighbouring-fields">Neighbouring fields</h2>
 <ul>
-<li>Li and Hoiem describe their problem as similar in spirit to transfer, multitask and lifelong learning.&#8288;<sup id="fnref:lh-1"><a class="footnote-ref" href="#fn:lh-1">4</a></sup></li>
+<li>Li and Hoiem describe their problem as similar in spirit to transfer, multitask and lifelong learning.&#8288;<sup id="fnref:lh-1"><a class="footnote-ref" href="#fn:lh-1">5</a></sup></li>
 </ul>
 <h2 id="see-also">See also</h2>
 <ul>
@@ -55,12 +56,13 @@
 <li><a href="rehearsal-and-replay.html">Rehearsal and replay</a></li>
 <li><a href="elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li>
 <li><a href="learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li>
+<li><a href="dynamic-evaluation.html">Dynamic evaluation</a></li>
+<li><a href="guardian-angel.html">Guardian angel (personalised language model)</a></li>
 </ul>
 <h2 id="added-by-claude">Added by Claude</h2>
 <p>Everything in this section is Claude's and does not come from the sources.</p>
 <ul>
 <li>Ibrahim et al. (2024) is cited from its abstract only. The paper itself has not been read: no copy of it was available.</li>
-<li>The Gwern essay has a section called "Continual Learning". It is not used here yet, because only a partial fetch of the page was available.</li>
 </ul>
 <h2 id="references">References</h2>
 <div class="footnote">
@@ -75,8 +77,11 @@
 <li id="fn:i24">
 <p>Ibrahim et al. (2024), abstract. <a href="https://arxiv.org/abs/2403.08763">arXiv:2403.08763</a>&#160;<a class="footnote-backref" href="#fnref:i24" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:i24" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:i24" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
+<li id="fn:ga-cooperative-rl">
+<p>Gwern, "Guardian Angels", section "Cooperative RL". <a href="https://gwern.net/guardian-angel#cooperative-rl">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-cooperative-rl" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
 <li id="fn:lh-1">
-<p>Li and Hoiem (2018), p. 1. <a href="https://arxiv.org/pdf/1606.09282v3#page=1">arXiv:1606.09282v3, page 1</a>&#160;<a class="footnote-backref" href="#fnref:lh-1" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>Li and Hoiem (2018), p. 1. <a href="https://arxiv.org/pdf/1606.09282v3#page=1">arXiv:1606.09282v3, page 1</a>&#160;<a class="footnote-backref" href="#fnref:lh-1" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -84,6 +89,7 @@
 <ul>
 <li><a href="../references.html#kirkpatrick2017">Kirkpatrick2017</a>: Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a></li>
 <li><a href="../references.html#ibrahim2024">Ibrahim2024</a>: Ibrahim et al. (2024), "Simple and Scalable Strategies to Continually Pre-train Large Language Models" (abstract only). <a href="https://arxiv.org/abs/2403.08763">arXiv:2403.08763</a></li>
+<li><a href="../references.html#gwern-ga">Gwern-GA</a>: Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. <a href="https://gwern.net/guardian-angel">gwern.net/guardian-angel</a></li>
 <li><a href="../references.html#lihoiem2018">LiHoiem2018</a>: Li and Hoiem (2018), "Learning without Forgetting". <a href="https://arxiv.org/abs/1606.09282v3">arXiv:1606.09282v3</a></li>
 </ul>
 <p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>

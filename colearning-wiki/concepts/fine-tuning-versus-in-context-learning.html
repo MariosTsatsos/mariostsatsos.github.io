@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-tuning versus in-context learning - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
+<body data-root="../">
+<header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
+<div class="frame"><nav class="side">
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/active-learning.html">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
+</nav>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/fine-tuning-versus-in-context-learning.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/fine-tuning-versus-in-context-learning.md">History</a></div><h1 class="title">Fine-tuning versus in-context learning</h1><div class="sub">From the CoLearning Wiki</div>
+<table class="infobox"><caption>Fine-tuning versus in-context learning</caption>
+<tbody>
+<tr>
+<td><strong>Kind</strong></td>
+<td>Comparison</td>
+</tr>
+</tbody>
+</table>
+<p>Gwern reports that fine-tuning on data underperforms the same data placed in the context, even though fine-tuning on plausible synthetic documents does work.&#8288;<sup id="fnref:ga-generalizing"><a class="footnote-ref" href="#fn:ga-generalizing">1</a></sup></p>
+<div class="contents"><b>Contents</b><ul><li><a href="#details">Details</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<h2 id="details">Details</h2>
+<ul>
+<li><strong>How pretraining stores facts.</strong> The essay says pretraining can best be seen as soft memorisation of "engrams".&#8288;<sup id="fnref2:ga-generalizing"><a class="footnote-ref" href="#fn:ga-generalizing">1</a></sup></li>
+<li><strong>Closing the gap.</strong> Cloze deletions, paraphrasing and self-generated question-and-answer pairs help close the gap.&#8288;<sup id="fnref3:ga-generalizing"><a class="footnote-ref" href="#fn:ga-generalizing">1</a></sup></li>
+<li><strong>Odd weaknesses.</strong> Pretraining has gaps such as the reversal curse and negation neglect.&#8288;<sup id="fnref4:ga-generalizing"><a class="footnote-ref" href="#fn:ga-generalizing">1</a></sup></li>
+<li><strong>A possible direction.</strong> More meta-cognition during fine-tuning might help models connect facts.&#8288;<sup id="fnref5:ga-generalizing"><a class="footnote-ref" href="#fn:ga-generalizing">1</a></sup></li>
+<li><strong>Works named in the essay.</strong> Yang et al., "Synthetic continued pretraining" (2024); Berglund et al., "The Reversal Curse" (2023); Mayne et al., "Negation Neglect" (2026).&#8288;<sup id="fnref6:ga-generalizing"><a class="footnote-ref" href="#fn:ga-generalizing">1</a></sup></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="dynamic-evaluation.html">Dynamic evaluation</a></li>
+<li><a href="continual-learning.html">Continual learning</a></li>
+<li><a href="guardian-angel.html">Guardian angel (personalised language model)</a></li>
+</ul>
+<h2 id="added-by-claude">Added by Claude</h2>
+<p>Everything in this section is Claude's and does not come from the sources.</p>
+<ul>
+<li><strong>Fine-tuning:</strong> new information goes into the weights by further training.</li>
+<li><strong>In-context learning:</strong> new information is placed in the prompt and the weights stay as they are.</li>
+<li><strong>Cloze deletion:</strong> a sentence with a word removed, to be filled in.</li>
+<li>This entry rests on the Gwern essay only. The papers it names have not been read.</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:ga-generalizing">
+<p>Gwern, "Guardian Angels", section "Generalizing". <a href="https://gwern.net/guardian-angel#generalizing">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-generalizing" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ga-generalizing" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:ga-generalizing" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:ga-generalizing" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:ga-generalizing" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref6:ga-generalizing" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="../references.html#gwern-ga">Gwern-GA</a>: Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. <a href="https://gwern.net/guardian-angel">gwern.net/guardian-angel</a></li>
+</ul>
+<p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
+</main></div>
+<footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
+<script src="../search.js"></script></body></html>

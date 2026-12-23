@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic evaluation - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
+<body data-root="../">
+<header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
+<div class="frame"><nav class="side">
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/active-learning.html">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
+</nav>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/dynamic-evaluation.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/dynamic-evaluation.md">History</a></div><h1 class="title">Dynamic evaluation</h1><div class="sub">From the CoLearning Wiki</div>
+<table class="infobox"><caption>Dynamic evaluation</caption>
+<tbody>
+<tr>
+<td><strong>Kind</strong></td>
+<td>Method</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Over 3 times normal use&#8288;<sup id="fnref2:ga-cost"><a class="footnote-ref" href="#fn:ga-cost">1</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>Dynamic evaluation is next-token training on new data on the fly, while the model is in use. Gwern proposes it as the way to give a language model online learning.&#8288;<sup id="fnref:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">2</a></sup></p>
+<div class="contents"><b>Contents</b><ul><li><a href="#details">Details</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<h2 id="details">Details</h2>
+<ul>
+<li><strong>Trade-off.</strong> The essay describes a three-way trade-off between model size, context size and neuroplasticity.&#8288;<sup id="fnref2:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">2</a></sup></li>
+<li><strong>Where it helps most.</strong> The more the user's distribution diverges from the training distribution, the more beneficial it is.&#8288;<sup id="fnref3:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">2</a></sup></li>
+<li><strong>Forgetting.</strong> Larger models have spare capacity, so dynamic evaluation will not necessarily degrade the original model's capabilities, such as instruction-following or coding.&#8288;<sup id="fnref:ga-catastrophic-forgetting"><a class="footnote-ref" href="#fn:ga-catastrophic-forgetting">3</a></sup> See <a href="catastrophic-forgetting.html">catastrophic forgetting</a>.</li>
+<li><strong>Cost.</strong> Dynamic evaluation costs over 3 times normal use.&#8288;<sup id="fnref:ga-cost"><a class="footnote-ref" href="#fn:ga-cost">1</a></sup></li>
+<li><strong>Works named in the essay.</strong> Krause et al., "Dynamic Evaluation of Transformer Language Models" (2019), and Rannen-Triki et al., "Revisiting Dynamic Evaluation" (2024).&#8288;<sup id="fnref4:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">2</a></sup></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="continual-learning.html">Continual learning</a></li>
+<li><a href="guardian-angel.html">Guardian angel (personalised language model)</a></li>
+<li><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></li>
+<li><a href="fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li>
+<li><a href="over-parameterisation.html">Over-parameterisation</a></li>
+</ul>
+<h2 id="added-by-claude">Added by Claude</h2>
+<p>Everything in this section is Claude's and does not come from the sources.</p>
+<ul>
+<li><strong>Next-token training:</strong> adjusting the weights so that the model predicts the next piece of text better.</li>
+<li><strong>Neuroplasticity:</strong> used here for how readily the weights change.</li>
+<li>This entry rests on the Gwern essay only. The two papers it names have not been read.</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:ga-cost">
+<p>Gwern, "Guardian Angels", section "Cost". <a href="https://gwern.net/guardian-angel#cost">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-cost" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ga-cost" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-cooperative-rl">
+<p>Gwern, "Guardian Angels", section "Cooperative RL". <a href="https://gwern.net/guardian-angel#cooperative-rl">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-cooperative-rl" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ga-cooperative-rl" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:ga-cooperative-rl" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:ga-cooperative-rl" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-catastrophic-forgetting">
+<p>Gwern, "Guardian Angels", section "Catastrophic Forgetting". <a href="https://gwern.net/guardian-angel#catastrophic-forgetting">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-catastrophic-forgetting" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="../references.html#gwern-ga">Gwern-GA</a>: Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. <a href="https://gwern.net/guardian-angel">gwern.net/guardian-angel</a></li>
+</ul>
+<p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
+</main></div>
+<footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
+<script src="../search.js"></script></body></html>

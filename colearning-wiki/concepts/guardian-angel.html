@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardian angel (personalised language model) - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
+<body data-root="../">
+<header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
+<div class="frame"><nav class="side">
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/active-learning.html">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
+</nav>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/guardian-angel.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/guardian-angel.md">History</a></div><h1 class="title">Guardian angel (personalised language model)</h1><div class="sub">From the CoLearning Wiki</div>
+<table class="infobox"><caption>Guardian angel (personalised language model)</caption>
+<tbody>
+<tr>
+<td><strong>Also called</strong></td>
+<td>GA</td>
+</tr>
+<tr>
+<td><strong>Kind</strong></td>
+<td>Proposal</td>
+</tr>
+<tr>
+<td><strong>Proposed by</strong></td>
+<td>Gwern (2025)&#8288;<sup id="fnref2:ga-essay"><a class="footnote-ref" href="#fn:ga-essay">1</a></sup></td>
+</tr>
+<tr>
+<td><strong>Builds on</strong></td>
+<td><a href="dynamic-evaluation.html">Dynamic evaluation</a>, <a href="active-learning.html">active learning</a>, <a href="over-parameterisation.html">over-parameterisation</a></td>
+</tr>
+</tbody>
+</table>
+<p>A guardian angel is a personalised language model: a digital twin that emulates one user's values and preferences instead of acting as a generic assistant.&#8288;<sup id="fnref:ga-opening"><a class="footnote-ref" href="#fn:ga-opening">2</a></sup> The aim is a system trained on all available data about one user, which makes fewer errors and handles only what that user would endorse.&#8288;<sup id="fnref:ga-guardian-angels"><a class="footnote-ref" href="#fn:ga-guardian-angels">3</a></sup> It is the frame in which Gwern discusses <a href="continual-learning.html">continual learning</a> for language models.</p>
+<div class="contents"><b>Contents</b><ul><li><a href="#what-is-wrong-with-chatbots-according-to-the-essay">What is wrong with chatbots, according to the essay</a></li><li><a href="#the-proposed-fixes">The proposed fixes</a></li><li><a href="#principles">Principles</a></li><li><a href="#cost">Cost</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<h2 id="what-is-wrong-with-chatbots-according-to-the-essay">What is wrong with chatbots, according to the essay</h2>
+<ul>
+<li>The essay lists multiple problems: mode collapse, laziness, brittleness, over-helpfulness and amnesia.&#8288;<sup id="fnref:ga-chatbot-problems"><a class="footnote-ref" href="#fn:ga-chatbot-problems">4</a></sup></li>
+<li><strong>Mode collapse.</strong> Post-training, especially RLHF, collapses creativity by optimising for lowest-common-denominator preferences.&#8288;<sup id="fnref:ga-mode-collapse"><a class="footnote-ref" href="#fn:ga-mode-collapse">5</a></sup></li>
+<li><strong>Laziness.</strong> On tasks without verifiable rewards, chatbots default to fast, low-effort reasoning.&#8288;<sup id="fnref:ga-laziness"><a class="footnote-ref" href="#fn:ga-laziness">6</a></sup></li>
+<li><strong>Brittleness.</strong> Context windows cannot hold a lifetime of relevant data, and RAG is only a partial workaround.&#8288;<sup id="fnref:ga-brittle-because-fast"><a class="footnote-ref" href="#fn:ga-brittle-because-fast">7</a></sup></li>
+<li><strong>Over-helpfulness.</strong> Generic helpfulness makes chatbots exploitable, because the model does not care who is calling it.&#8288;<sup id="fnref:ga-too-helpful"><a class="footnote-ref" href="#fn:ga-too-helpful">8</a></sup></li>
+<li><strong>Amnesia.</strong> Corrections do not feed back into frozen weights, so hours of feedback are lost.&#8288;<sup id="fnref:ga-amnesiac"><a class="footnote-ref" href="#fn:ga-amnesiac">9</a></sup></li>
+</ul>
+<h2 id="the-proposed-fixes">The proposed fixes</h2>
+<ul>
+<li>Online learning, active querying, personalisation and fine-tuning, in place of a single universal persona.&#8288;<sup id="fnref:ga-essay"><a class="footnote-ref" href="#fn:ga-essay">1</a></sup></li>
+<li><a href="cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a> as the setting.&#8288;<sup id="fnref:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">10</a></sup></li>
+<li><a href="dynamic-evaluation.html">Dynamic evaluation</a> as the way to learn online.&#8288;<sup id="fnref2:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">10</a></sup></li>
+<li>A small amount of replay and <a href="over-parameterisation.html">over-parameterised</a> models against <a href="catastrophic-forgetting.html">catastrophic forgetting</a>.&#8288;<sup id="fnref:ga-catastrophic-forgetting"><a class="footnote-ref" href="#fn:ga-catastrophic-forgetting">11</a></sup></li>
+<li><a href="active-learning.html">Active learning</a> to choose which questions to ask the user.&#8288;<sup id="fnref:ga-active-learning"><a class="footnote-ref" href="#fn:ga-active-learning">12</a></sup></li>
+</ul>
+<h2 id="principles">Principles</h2>
+<ul>
+<li>Three core principles: enhancement, not replacement; mental sovereignty; and self-actualisation of the principal.&#8288;<sup id="fnref:ga-principles"><a class="footnote-ref" href="#fn:ga-principles">13</a></sup></li>
+<li>Seven goals that a guardian angel project should avoid: low latency, low cost, early profitability, engagement, demo appeal, public benchmarks and brand safety.&#8288;<sup id="fnref:ga-anti-principles"><a class="footnote-ref" href="#fn:ga-anti-principles">14</a></sup></li>
+</ul>
+<h2 id="cost">Cost</h2>
+<ul>
+<li>Dynamic evaluation costs over 3 times normal use, and a three-model ensemble over 6 times.&#8288;<sup id="fnref:ga-cost"><a class="footnote-ref" href="#fn:ga-cost">15</a></sup></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="continual-learning.html">Continual learning</a></li>
+<li><a href="dynamic-evaluation.html">Dynamic evaluation</a></li>
+<li><a href="cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li>
+<li><a href="fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li>
+<li><a href="over-parameterisation.html">Over-parameterisation</a></li>
+<li><a href="active-learning.html">Active learning</a></li>
+<li><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></li>
+</ul>
+<h2 id="added-by-claude">Added by Claude</h2>
+<p>Everything in this section is Claude's and does not come from the sources.</p>
+<ul>
+<li><strong>Principal:</strong> the one user the model works for.</li>
+<li><strong>RLHF:</strong> reinforcement learning from human feedback.</li>
+<li><strong>RAG:</strong> retrieval-augmented generation, which looks up stored text and puts it into the context.</li>
+<li>This entry rests on one source. The essay was read through a tool that returns a summary of the page, and each statement here was then checked against the page in a second pass. The last 8% of the page, after the section "Data Augmentation", was not read.</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:ga-essay">
+<p>Gwern, "Guardian Angels". <a href="https://gwern.net/guardian-angel">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-essay" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ga-essay" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-opening">
+<p>Gwern, "Guardian Angels", opening. <a href="https://gwern.net/guardian-angel">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-opening" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-guardian-angels">
+<p>Gwern, "Guardian Angels", section "Guardian Angels". <a href="https://gwern.net/guardian-angel#guardian-angels">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-guardian-angels" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-chatbot-problems">
+<p>Gwern, "Guardian Angels", section "Chatbot Problems". <a href="https://gwern.net/guardian-angel#chatbot-problems">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-chatbot-problems" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-mode-collapse">
+<p>Gwern, "Guardian Angels", section "Mode-Collapse". <a href="https://gwern.net/guardian-angel#mode-collapse">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-mode-collapse" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-laziness">
+<p>Gwern, "Guardian Angels", section "Laziness". <a href="https://gwern.net/guardian-angel#laziness">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-laziness" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-brittle-because-fast">
+<p>Gwern, "Guardian Angels", section "Brittle Because Fast". <a href="https://gwern.net/guardian-angel#brittle-because-fast">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-brittle-because-fast" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-too-helpful">
+<p>Gwern, "Guardian Angels", section "Too Helpful". <a href="https://gwern.net/guardian-angel#too-helpful">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-too-helpful" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-amnesiac">
+<p>Gwern, "Guardian Angels", section "Amnesiac". <a href="https://gwern.net/guardian-angel#amnesiac">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-amnesiac" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-cooperative-rl">
+<p>Gwern, "Guardian Angels", section "Cooperative RL". <a href="https://gwern.net/guardian-angel#cooperative-rl">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-cooperative-rl" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ga-cooperative-rl" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-catastrophic-forgetting">
+<p>Gwern, "Guardian Angels", section "Catastrophic Forgetting". <a href="https://gwern.net/guardian-angel#catastrophic-forgetting">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-catastrophic-forgetting" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-active-learning">
+<p>Gwern, "Guardian Angels", section "Active Learning". <a href="https://gwern.net/guardian-angel#active-learning">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-active-learning" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-principles">
+<p>Gwern, "Guardian Angels", section "Principles". <a href="https://gwern.net/guardian-angel#principles">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-principles" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-anti-principles">
+<p>Gwern, "Guardian Angels", section "Anti-Principles". <a href="https://gwern.net/guardian-angel#anti-principles">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-anti-principles" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ga-cost">
+<p>Gwern, "Guardian Angels", section "Cost". <a href="https://gwern.net/guardian-angel#cost">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-cost" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="../references.html#gwern-ga">Gwern-GA</a>: Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. <a href="https://gwern.net/guardian-angel">gwern.net/guardian-angel</a></li>
+</ul>
+<p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
+</main></div>
+<footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
+<script src="../search.js"></script></body></html>

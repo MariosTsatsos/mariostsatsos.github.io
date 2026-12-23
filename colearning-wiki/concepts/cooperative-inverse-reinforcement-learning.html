@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooperative inverse reinforcement learning - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
+<body data-root="../">
+<header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
+<div class="frame"><nav class="side">
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/active-learning.html">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
+</nav>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/cooperative-inverse-reinforcement-learning.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/cooperative-inverse-reinforcement-learning.md">History</a></div><h1 class="title">Cooperative inverse reinforcement learning</h1><div class="sub">From the CoLearning Wiki</div>
+<table class="infobox"><caption>Cooperative inverse reinforcement learning</caption>
+<tbody>
+<tr>
+<td><strong>Kind</strong></td>
+<td>Learning setting</td>
+</tr>
+<tr>
+<td><strong>Named work</strong></td>
+<td>Hadfield-Menell et al. (2016)&#8288;<sup id="fnref5:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">1</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>Cooperative inverse reinforcement learning is a setting in which the human principal supplies the reward function and the agent can always query the principal.&#8288;<sup id="fnref:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">1</a></sup> Gwern uses it as the setting for a <a href="guardian-angel.html">guardian angel (personalised language model)</a>.</p>
+<div class="contents"><b>Contents</b><ul><li><a href="#details">Details</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<h2 id="details">Details</h2>
+<ul>
+<li><strong>Why querying helps.</strong> Asking the principal yields corrections in a way that is like supervised learning, which gives faster learning with DAgger-style regret bounds.&#8288;<sup id="fnref2:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">1</a></sup></li>
+<li><strong>Why it is an easier problem.</strong> Learning to imitate one specific human's distribution, with frequent check-ins, does not involve nearly so many conceptual challenges as alignment in general.&#8288;<sup id="fnref3:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">1</a></sup></li>
+<li><strong>Works named in the essay.</strong> Hadfield-Menell et al., "Cooperative Inverse Reinforcement Learning" (2016), and Ross et al. (2010) for DAgger.&#8288;<sup id="fnref4:ga-cooperative-rl"><a class="footnote-ref" href="#fn:ga-cooperative-rl">1</a></sup></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="guardian-angel.html">Guardian angel (personalised language model)</a></li>
+<li><a href="active-learning.html">Active learning</a></li>
+<li><a href="on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li>
+</ul>
+<h2 id="added-by-claude">Added by Claude</h2>
+<p>Everything in this section is Claude's and does not come from the sources.</p>
+<ul>
+<li><strong>Principal:</strong> the person whose goals the agent serves.</li>
+<li><strong>Reward function:</strong> the rule that says how good an outcome is.</li>
+<li><strong>Regret bound:</strong> a limit on how much worse the learner does than the best it could have done.</li>
+<li>This entry rests on the Gwern essay only. The two papers it names have not been read, so DAgger has no entry of its own yet.</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:ga-cooperative-rl">
+<p>Gwern, "Guardian Angels", section "Cooperative RL". <a href="https://gwern.net/guardian-angel#cooperative-rl">gwern.net/guardian-angel</a>&#160;<a class="footnote-backref" href="#fnref:ga-cooperative-rl" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:ga-cooperative-rl" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:ga-cooperative-rl" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:ga-cooperative-rl" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:ga-cooperative-rl" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="../references.html#gwern-ga">Gwern-GA</a>: Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. <a href="https://gwern.net/guardian-angel">gwern.net/guardian-angel</a></li>
+</ul>
+<p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
+</main></div>
+<footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
+<script src="../search.js"></script></body></html>
