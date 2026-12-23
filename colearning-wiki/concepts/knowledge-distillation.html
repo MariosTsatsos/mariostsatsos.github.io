@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge distillation - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
+<body data-root="../">
+<header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
+<div class="frame"><nav class="side">
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
+</nav>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/knowledge-distillation.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/knowledge-distillation.md">History</a></div><h1 class="title">Knowledge distillation</h1><div class="sub">From the CoLearning Wiki</div>
+<table class="infobox"><caption>Knowledge distillation</caption>
+<tbody>
+<tr>
+<td><strong>Kind</strong></td>
+<td>Method</td>
+</tr>
+<tr>
+<td><strong>Attributed to</strong></td>
+<td>Hinton et al. (2015)&#8288;<sup id="fnref5:p26-3"><a class="footnote-ref" href="#fn:p26-3">1</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>Knowledge distillation transfers capabilities from a teacher model to a student model by matching their output distributions (Hinton et al., 2015; Kim and Rush, 2016).&#8288;<sup id="fnref:p26-3"><a class="footnote-ref" href="#fn:p26-3">1</a></sup></p>
+<div class="contents"><b>Contents</b><ul><li><a href="#as-a-tool-against-forgetting">As a tool against forgetting</a></li><li><a href="#strong-to-weak-distillation-of-language-models">Strong-to-weak distillation of language models</a></li><li><a href="#self-distillation">Self-distillation</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<h2 id="as-a-tool-against-forgetting">As a tool against forgetting</h2>
+<ul>
+<li>Li and Hoiem use the Knowledge Distillation loss to keep a network's old-task outputs close to the outputs recorded from the original network. They describe it as a modified cross-entropy loss that increases the weight for smaller probabilities, and they use a temperature of T = 2.&#8288;<sup id="fnref:lh-4"><a class="footnote-ref" href="#fn:lh-4">2</a></sup> See <a href="learning-without-forgetting.html">Learning without Forgetting (LwF)</a>.</li>
+</ul>
+<h2 id="strong-to-weak-distillation-of-language-models">Strong-to-weak distillation of language models</h2>
+<ul>
+<li>There are two autoregressive language models: a student with parameters θ and a teacher that provides the supervision signal. A rollout policy ρ generates the output sequences on which distillation is performed.&#8288;<sup id="fnref2:p26-3"><a class="footnote-ref" href="#fn:p26-3">1</a></sup></li>
+<li>The objective averages a token-level discrepancy D between the next-token distributions of student and teacher, over the prefixes visited under ρ.&#8288;<sup id="fnref:p26-3-eq1"><a class="footnote-ref" href="#fn:p26-3-eq1">3</a></sup></li>
+<li><strong>Off-policy distillation (OffPD):</strong> ρ is the teacher. The student trains on fixed teacher-generated responses.&#8288;<sup id="fnref3:p26-3"><a class="footnote-ref" href="#fn:p26-3">1</a></sup></li>
+<li><strong>On-policy distillation (OnPD):</strong> ρ is the student. The student generates trajectories and queries the teacher for token-level supervision along them.&#8288;<sup id="fnref4:p26-3"><a class="footnote-ref" href="#fn:p26-3">1</a></sup></li>
+<li><strong>KL direction.</strong> The KL divergence is not symmetric, so forward KL and reverse KL are distinguished.&#8288;<sup id="fnref:p26-4"><a class="footnote-ref" href="#fn:p26-4">4</a></sup> Piskorz et al. find forward KL robust to the rollout policy, and reverse KL more sensitive to it and favouring student-generated rollouts.&#8288;<sup id="fnref:p26-1"><a class="footnote-ref" href="#fn:p26-1">5</a></sup></li>
+</ul>
+<h2 id="self-distillation">Self-distillation</h2>
+<ul>
+<li>Self-Distillation Policy Optimization (SDPO) treats the current model, conditioned on feedback, as a self-teacher and distils its feedback-informed next-token predictions back into the policy, without any external teacher.&#8288;<sup id="fnref:h26-1"><a class="footnote-ref" href="#fn:h26-1">6</a></sup></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li>
+<li><a href="on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li>
+<li><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></li>
+</ul>
+<h2 id="added-by-claude">Added by Claude</h2>
+<p>Everything in this section is Claude's and does not come from the sources.</p>
+<ul>
+<li><strong>Teacher and student:</strong> the model whose outputs are copied, and the model being trained to copy them.</li>
+<li><strong>Rollout:</strong> an output sequence generated token by token by a model.</li>
+<li><strong>KL divergence:</strong> a measure of how much one probability distribution differs from another. It gives a different number when the two are swapped.</li>
+<li>Hinton et al. (2015) is the original paper named by both sources. It has not been read.</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:p26-3">
+<p>Piskorz et al. (2026), p. 3. <a href="https://arxiv.org/pdf/2609.35259v1#page=3">arXiv:2609.35259v1, page 3</a>&#160;<a class="footnote-backref" href="#fnref:p26-3" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:p26-3" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:p26-3" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:p26-3" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:p26-3" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:lh-4">
+<p>Li and Hoiem (2018), p. 4. <a href="https://arxiv.org/pdf/1606.09282v3#page=4">arXiv:1606.09282v3, page 4</a>&#160;<a class="footnote-backref" href="#fnref:lh-4" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p26-3-eq1">
+<p>Piskorz et al. (2026), p. 3, Eq. 1. <a href="https://arxiv.org/pdf/2609.35259v1#page=3">arXiv:2609.35259v1, page 3</a>&#160;<a class="footnote-backref" href="#fnref:p26-3-eq1" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p26-4">
+<p>Piskorz et al. (2026), p. 4. <a href="https://arxiv.org/pdf/2609.35259v1#page=4">arXiv:2609.35259v1, page 4</a>&#160;<a class="footnote-backref" href="#fnref:p26-4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p26-1">
+<p>Piskorz et al. (2026), p. 1. <a href="https://arxiv.org/pdf/2609.35259v1#page=1">arXiv:2609.35259v1, page 1</a>&#160;<a class="footnote-backref" href="#fnref:p26-1" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:h26-1">
+<p>Hübotter et al. (2026), p. 1. <a href="https://arxiv.org/pdf/2601.20802v2#page=1">arXiv:2601.20802v2, page 1</a>&#160;<a class="footnote-backref" href="#fnref:h26-1" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="../references.html#piskorz2026">Piskorz2026</a>: Piskorz et al. (2026), "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics". <a href="https://arxiv.org/abs/2609.35259v1">arXiv:2609.35259v1</a></li>
+<li><a href="../references.html#lihoiem2018">LiHoiem2018</a>: Li and Hoiem (2018), "Learning without Forgetting". <a href="https://arxiv.org/abs/1606.09282v3">arXiv:1606.09282v3</a></li>
+<li><a href="../references.html#hubotter2026">Hubotter2026</a>: Hübotter et al. (2026), "Reinforcement Learning via Self-Distillation". <a href="https://arxiv.org/abs/2601.20802v2">arXiv:2601.20802v2</a></li>
+</ul>
+<p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
+</main></div>
+<footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
+<script src="../search.js"></script></body></html>

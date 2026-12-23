@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine unlearning - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
+<body data-root="../">
+<header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
+<div class="frame"><nav class="side">
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
+</nav>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/machine-unlearning.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/machine-unlearning.md">History</a></div><h1 class="title">Machine unlearning</h1><div class="sub">From the CoLearning Wiki</div>
+<table class="infobox"><caption>Machine unlearning</caption>
+<tbody>
+<tr>
+<td><strong>Also called</strong></td>
+<td>LLM unlearning (for large language models)</td>
+</tr>
+<tr>
+<td><strong>Kind</strong></td>
+<td>Task</td>
+</tr>
+<tr>
+<td><strong>Goal</strong></td>
+<td>Remove the influence of chosen data&#8288;<sup id="fnref3:g25-1"><a class="footnote-ref" href="#fn:g25-1">1</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>LLM unlearning removes the influence of undesirable data, such as sensitive or illegal information, from a large language model while preserving its overall utility, without full retraining.&#8288;<sup id="fnref:g25-1"><a class="footnote-ref" href="#fn:g25-1">1</a></sup> Yao et al. describe unlearning as forgetting undesirable misbehaviours.&#8288;<sup id="fnref:y24-1"><a class="footnote-ref" href="#fn:y24-1">2</a></sup></p>
+<div class="contents"><b>Contents</b><ul><li><a href="#objective">Objective</a></li><li><a href="#where-it-is-used">Where it is used</a></li><li><a href="#advantages-claimed-by-yao-et-al">Advantages claimed by Yao et al.</a></li><li><a href="#what-the-survey-covers">What the survey covers</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<h2 id="objective">Objective</h2>
+<p><code>min_θ L(θ) = min_θ { −L_f(θ) + λ L_r(θ) }</code>&#8288;<sup id="fnref:g25-2-eq1"><a class="footnote-ref" href="#fn:g25-2-eq1">3</a></sup></p>
+<ul>
+<li>The forget loss <code>L_f</code> is the model's prediction error on the forget set D_f. The retain loss <code>L_r</code> preserves the model's utility on the retain set D_r. The parameter λ ≥ 0 sets the trade-off between the two.&#8288;<sup id="fnref:g25-2"><a class="footnote-ref" href="#fn:g25-2">4</a></sup></li>
+</ul>
+<h2 id="where-it-is-used">Where it is used</h2>
+<ul>
+<li>Yao et al. name three scenarios: removing harmful responses, erasing copyright-protected content and reducing hallucinations.&#8288;<sup id="fnref2:y24-1"><a class="footnote-ref" href="#fn:y24-1">2</a></sup></li>
+<li>Retraining a large language model from scratch to remove such behaviour is prohibitively expensive.&#8288;<sup id="fnref3:y24-1"><a class="footnote-ref" href="#fn:y24-1">2</a></sup></li>
+</ul>
+<h2 id="advantages-claimed-by-yao-et-al">Advantages claimed by Yao et al.</h2>
+<ul>
+<li>It only requires negative examples, which are easier and cheaper to collect than the positive examples needed for reinforcement learning from human feedback (RLHF).&#8288;<sup id="fnref4:y24-1"><a class="footnote-ref" href="#fn:y24-1">2</a></sup></li>
+<li>Its cost is comparable to light supervised fine-tuning.&#8288;<sup id="fnref5:y24-1"><a class="footnote-ref" href="#fn:y24-1">2</a></sup></li>
+<li>It is especially effective when the training samples that cause the misbehaviour are known.&#8288;<sup id="fnref6:y24-1"><a class="footnote-ref" href="#fn:y24-1">2</a></sup></li>
+<li>In their ablation study, unlearning achieved better alignment performance than RLHF with 2% of its computational time.&#8288;<sup id="fnref7:y24-1"><a class="footnote-ref" href="#fn:y24-1">2</a></sup></li>
+</ul>
+<h2 id="what-the-survey-covers">What the survey covers</h2>
+<ul>
+<li>The definition and paradigms of LLM unlearning, a taxonomy of existing studies, the approaches with their strengths and limitations, evaluation measures and benchmarks, and directions for future research.&#8288;<sup id="fnref2:g25-1"><a class="footnote-ref" href="#fn:g25-1">1</a></sup></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></li>
+<li><a href="continual-learning.html">Continual learning</a></li>
+</ul>
+<h2 id="added-by-claude">Added by Claude</h2>
+<p>Everything in this section is Claude's and does not come from the sources.</p>
+<ul>
+<li><strong>Forget set:</strong> the data whose influence should be removed.</li>
+<li><strong>Retain set:</strong> the data on which the model should keep working as before.</li>
+<li>The link to <a href="catastrophic-forgetting.html">catastrophic forgetting</a> is a suggestion: here forgetting is the aim, and there it is the failure.</li>
+<li>Only the first two pages of each paper were used for this entry. The methods and evaluations in the rest of both papers are not covered yet.</li>
+<li>The survey file is version 2 on arXiv. Its own title differs from the title of version 1 (see the reference register).</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:g25-1">
+<p>Li, Geng et al. (2025), p. 1. <a href="https://arxiv.org/pdf/2503.01854v2#page=1">arXiv:2503.01854v2, page 1</a>&#160;<a class="footnote-backref" href="#fnref:g25-1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:g25-1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:g25-1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:y24-1">
+<p>Yao et al. (2024), p. 1. <a href="https://arxiv.org/pdf/2310.10683v2#page=1">arXiv:2310.10683v2, page 1</a>&#160;<a class="footnote-backref" href="#fnref:y24-1" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:y24-1" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:y24-1" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:y24-1" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:y24-1" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref6:y24-1" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref7:y24-1" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:g25-2-eq1">
+<p>Li, Geng et al. (2025), p. 2, Eq. 1. <a href="https://arxiv.org/pdf/2503.01854v2#page=2">arXiv:2503.01854v2, page 2</a>&#160;<a class="footnote-backref" href="#fnref:g25-2-eq1" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:g25-2">
+<p>Li, Geng et al. (2025), p. 2. <a href="https://arxiv.org/pdf/2503.01854v2#page=2">arXiv:2503.01854v2, page 2</a>&#160;<a class="footnote-backref" href="#fnref:g25-2" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="../references.html#geng2025">Geng2025</a>: Li, Geng et al. (2025), "A Survey of Machine Unlearning in Large Language Models: Methods, Challenges and Future Directions". <a href="https://arxiv.org/abs/2503.01854v2">arXiv:2503.01854v2</a></li>
+<li><a href="../references.html#yao2024">Yao2024</a>: Yao et al. (2024), "Large Language Model Unlearning". <a href="https://arxiv.org/abs/2310.10683v2">arXiv:2310.10683v2</a></li>
+</ul>
+<p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
+</main></div>
+<footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
+<script src="../search.js"></script></body></html>

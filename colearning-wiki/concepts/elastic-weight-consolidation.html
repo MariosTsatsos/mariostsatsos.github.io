@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elastic weight consolidation (EWC) - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
+<body data-root="../">
+<header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
+<div class="frame"><nav class="side">
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
+</nav>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/elastic-weight-consolidation.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/elastic-weight-consolidation.md">History</a></div><h1 class="title">Elastic weight consolidation (EWC)</h1><div class="sub">From the CoLearning Wiki</div>
+<table class="infobox"><caption>Elastic weight consolidation (EWC)</caption>
+<tbody>
+<tr>
+<td><strong>Kind</strong></td>
+<td>Method</td>
+</tr>
+<tr>
+<td><strong>Proposed by</strong></td>
+<td>Kirkpatrick et al. (2017)&#8288;<sup id="fnref2:k17-3521"><a class="footnote-ref" href="#fn:k17-3521">1</a></sup></td>
+</tr>
+<tr>
+<td><strong>Addresses</strong></td>
+<td><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></td>
+</tr>
+</tbody>
+</table>
+<p>Elastic weight consolidation (EWC) is an algorithm that slows down learning on certain weights according to how important they are to previously seen tasks.&#8288;<sup id="fnref:k17-3521"><a class="footnote-ref" href="#fn:k17-3521">1</a></sup> It is implemented as a quadratic penalty, which can be pictured as a spring anchoring the parameters to the previous solution, hence the name elastic.&#8288;<sup id="fnref:k17-3522"><a class="footnote-ref" href="#fn:k17-3522">2</a></sup> It addresses <a href="catastrophic-forgetting.html">catastrophic forgetting</a>.</p>
+<div class="contents"><b>Contents</b><ul><li><a href="#the-idea">The idea</a></li><li><a href="#the-loss">The loss</a></li><li><a href="#results-reported">Results reported</a></li><li><a href="#limits-stated-by-the-authors">Limits stated by the authors</a></li><li><a href="#other-ways-to-estimate-importance">Other ways to estimate importance</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<h2 id="the-idea">The idea</h2>
+<ul>
+<li>Many configurations of the parameters θ give the same performance. This overparameterisation makes it likely that a solution for task B lies close to the solution already found for task A.&#8288;<sup id="fnref2:k17-3522"><a class="footnote-ref" href="#fn:k17-3522">2</a></sup></li>
+<li>The stiffness of the spring is not the same for all parameters. It is greater for the parameters that most affect performance on task A.&#8288;<sup id="fnref3:k17-3522"><a class="footnote-ref" href="#fn:k17-3522">2</a></sup></li>
+</ul>
+<h2 id="the-loss">The loss</h2>
+<p><code>L(θ) = L_B(θ) + Σ_i (λ/2) F_i (θ_i − θ*_A,i)²</code>&#8288;<sup id="fnref:k17-3522-eq3"><a class="footnote-ref" href="#fn:k17-3522-eq3">3</a></sup></p>
+<ul>
+<li><code>L_B(θ)</code> is the loss for task B only, λ sets how important the old task is compared with the new one, and i labels each parameter.&#8288;<sup id="fnref4:k17-3522"><a class="footnote-ref" href="#fn:k17-3522">2</a></sup></li>
+<li><strong>Where F comes from.</strong> The posterior over the parameters given task A's data is approximated as a Gaussian with mean θ*_A and a diagonal precision given by the diagonal of the Fisher information matrix F (a Laplace approximation, following Mackay).&#8288;<sup id="fnref5:k17-3522"><a class="footnote-ref" href="#fn:k17-3522">2</a></sup></li>
+<li><strong>Properties of F.</strong> It is equivalent to the second derivative of the loss near a minimum, it can be computed from first-order derivatives alone, and it is positive semidefinite.&#8288;<sup id="fnref6:k17-3522"><a class="footnote-ref" href="#fn:k17-3522">2</a></sup></li>
+<li><strong>A third task.</strong> EWC keeps the parameters close to those learned for both A and B, with two separate penalties or with one, because the sum of two quadratic penalties is itself a quadratic penalty.&#8288;<sup id="fnref7:k17-3522"><a class="footnote-ref" href="#fn:k17-3522">2</a></sup></li>
+</ul>
+<h2 id="results-reported">Results reported</h2>
+<ul>
+<li><strong>Permuted MNIST.</strong> With EWC the network learns task B well without forgetting task A (Fig. 3A).&#8288;<sup id="fnref:k17-3523"><a class="footnote-ref" href="#fn:k17-3523">4</a></sup></li>
+<li><strong>Atari 2600, sets of 10 games.</strong> With plain gradient descent the agent never learns to play more than one game, and the total human-normalised score stays below one. With EWC the agents learn to play multiple games.&#8288;<sup id="fnref:k17-3524"><a class="footnote-ref" href="#fn:k17-3524">5</a></sup></li>
+</ul>
+<h2 id="limits-stated-by-the-authors">Limits stated by the authors</h2>
+<ul>
+<li>The EWC agent does not reach the score that 10 separate DQNs would have obtained.&#8288;<sup id="fnref2:k17-3524"><a class="footnote-ref" href="#fn:k17-3524">5</a></sup></li>
+<li>The chief limitation of the implementation is likely that it underestimates parameter uncertainty.&#8288;<sup id="fnref3:k17-3524"><a class="footnote-ref" href="#fn:k17-3524">5</a></sup></li>
+<li>After network capacity is exceeded, EWC performs worse than gradient descent in the random-pattern experiment (Fig. 2).&#8288;<sup id="fnref2:k17-3523"><a class="footnote-ref" href="#fn:k17-3523">4</a></sup></li>
+<li>The algorithm needs to know which task is being performed, to decide which quadratic constraints are active.&#8288;<sup id="fnref3:k17-3523"><a class="footnote-ref" href="#fn:k17-3523">4</a></sup></li>
+<li>Three values are stored for each synapse: the weight itself, its variance and its mean.&#8288;<sup id="fnref:k17-3525"><a class="footnote-ref" href="#fn:k17-3525">6</a></sup></li>
+</ul>
+<h2 id="other-ways-to-estimate-importance">Other ways to estimate importance</h2>
+<ul>
+<li>Wikipedia notes that the importance of the weights can be estimated in other ways than the Fisher information matrix.&#8288;<sup id="fnref:w-elastic-weight-consolidation"><a class="footnote-ref" href="#fn:w-elastic-weight-consolidation">7</a></sup></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></li>
+<li><a href="stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li>
+<li><a href="continual-learning.html">Continual learning</a></li>
+<li><a href="learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li>
+<li><a href="rehearsal-and-replay.html">Rehearsal and replay</a></li>
+</ul>
+<h2 id="added-by-claude">Added by Claude</h2>
+<p>Everything in this section is Claude's and does not come from the sources.</p>
+<ul>
+<li><strong>Fisher information (diagonal):</strong> one number per weight that says how strongly the model's predictions on task A react when that weight is moved.</li>
+<li><strong>Quadratic penalty:</strong> a cost that grows with the square of the distance from a reference value.</li>
+<li><strong>DQN:</strong> Deep Q Network, the reinforcement learning agent used in the Atari experiments.</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:k17-3521">
+<p>Kirkpatrick et al. (2017), p. 3521. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>&#160;<a class="footnote-backref" href="#fnref:k17-3521" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:k17-3521" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:k17-3522">
+<p>Kirkpatrick et al. (2017), p. 3522. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>&#160;<a class="footnote-backref" href="#fnref:k17-3522" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:k17-3522" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:k17-3522" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:k17-3522" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:k17-3522" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref6:k17-3522" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref7:k17-3522" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:k17-3522-eq3">
+<p>Kirkpatrick et al. (2017), p. 3522, Eq. 3. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>&#160;<a class="footnote-backref" href="#fnref:k17-3522-eq3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:k17-3523">
+<p>Kirkpatrick et al. (2017), p. 3523. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>&#160;<a class="footnote-backref" href="#fnref:k17-3523" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:k17-3523" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:k17-3523" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:k17-3524">
+<p>Kirkpatrick et al. (2017), p. 3524. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>&#160;<a class="footnote-backref" href="#fnref:k17-3524" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:k17-3524" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:k17-3524" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:k17-3525">
+<p>Kirkpatrick et al. (2017), p. 3525. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>&#160;<a class="footnote-backref" href="#fnref:k17-3525" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:w-elastic-weight-consolidation">
+<p>Wikipedia, "Catastrophic interference", section "Elastic weight consolidation". <a href="https://en.wikipedia.org/w/index.php?title=Catastrophic_interference&amp;oldid=1388210478#Elastic_weight_consolidation">Version read</a>&#160;<a class="footnote-backref" href="#fnref:w-elastic-weight-consolidation" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="../references.html#kirkpatrick2017">Kirkpatrick2017</a>: Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a></li>
+<li><a href="../references.html#wikipedia-ci">Wikipedia-CI</a>: Wikipedia, "Catastrophic interference", version last edited on 27 November 2026. <a href="https://en.wikipedia.org/w/index.php?title=Catastrophic_interference&amp;oldid=1388210478">Version read</a></li>
+</ul>
+<p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
+</main></div>
+<footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
+<script src="../search.js"></script></body></html>

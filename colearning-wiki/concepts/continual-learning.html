@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continual learning - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
+<body data-root="../">
+<header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
+<div class="frame"><nav class="side">
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
+</nav>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/continual-learning.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/continual-learning.md">History</a></div><h1 class="title">Continual learning</h1><div class="sub">From the CoLearning Wiki</div>
+<table class="infobox"><caption>Continual learning</caption>
+<tbody>
+<tr>
+<td><strong>Kind</strong></td>
+<td>Learning setting</td>
+</tr>
+<tr>
+<td><strong>Main obstacle</strong></td>
+<td><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></td>
+</tr>
+</tbody>
+</table>
+<p>Continual learning is the ability to learn consecutive tasks without forgetting how to perform previously trained tasks.&#8288;<sup id="fnref:k17-3521"><a class="footnote-ref" href="#fn:k17-3521">1</a></sup> For artificial neural networks the main obstacle is <a href="catastrophic-forgetting.html">catastrophic forgetting</a>.&#8288;<sup id="fnref2:k17-3521"><a class="footnote-ref" href="#fn:k17-3521">1</a></sup></p>
+<div class="contents"><b>Contents</b><ul><li><a href="#why-it-is-hard">Why it is hard</a></li><li><a href="#continual-pre-training-of-large-language-models">Continual pre-training of large language models</a></li><li><a href="#approaches-in-this-wiki">Approaches in this wiki</a></li><li><a href="#neighbouring-fields">Neighbouring fields</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<h2 id="why-it-is-hard">Why it is hard</h2>
+<ul>
+<li>In real-world settings the sequence of tasks may not be explicitly labelled, tasks may switch unpredictably, and a task may not recur for long time intervals.&#8288;<sup id="fnref3:k17-3521"><a class="footnote-ref" href="#fn:k17-3521">1</a></sup></li>
+<li>Beyond protecting old knowledge, a continual learner has to infer which task is currently being performed, detect and incorporate novel tasks, and switch between tasks rapidly and flexibly.&#8288;<sup id="fnref:k17-3523"><a class="footnote-ref" href="#fn:k17-3523">2</a></sup></li>
+<li>Humans and other animals appear able to learn in a continual fashion.&#8288;<sup id="fnref4:k17-3521"><a class="footnote-ref" href="#fn:k17-3521">1</a></sup></li>
+</ul>
+<h2 id="continual-pre-training-of-large-language-models">Continual pre-training of large language models</h2>
+<ul>
+<li>Large language models are pre-trained on billions of tokens, and the process starts over when new data become available. Continuing to pre-train saves significant compute compared with re-training.&#8288;<sup id="fnref:i24"><a class="footnote-ref" href="#fn:i24">3</a></sup></li>
+<li>The distribution shift brought by new data typically degrades performance on previous data, or gives poor adaptation to the new data.&#8288;<sup id="fnref2:i24"><a class="footnote-ref" href="#fn:i24">3</a></sup></li>
+<li>Ibrahim et al. report that learning rate re-warming, learning rate re-decaying and replay of previous data together are sufficient to match full re-training from scratch on all available data, measured by final loss and language model evaluation benchmarks.&#8288;<sup id="fnref3:i24"><a class="footnote-ref" href="#fn:i24">3</a></sup></li>
+</ul>
+<h2 id="approaches-in-this-wiki">Approaches in this wiki</h2>
+<ul>
+<li><a href="joint-training.html">Joint training</a>: train on the data of all tasks at once.</li>
+<li><a href="rehearsal-and-replay.html">Rehearsal and replay</a>: retrain on earlier data, or on stand-ins for them.</li>
+<li><a href="elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a>: slow down learning on the weights that matter for earlier tasks.</li>
+<li><a href="learning-without-forgetting.html">Learning without Forgetting (LwF)</a>: keep the old outputs fixed on the new data.</li>
+</ul>
+<h2 id="neighbouring-fields">Neighbouring fields</h2>
+<ul>
+<li>Li and Hoiem describe their problem as similar in spirit to transfer, multitask and lifelong learning.&#8288;<sup id="fnref:lh-1"><a class="footnote-ref" href="#fn:lh-1">4</a></sup></li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></li>
+<li><a href="stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li>
+<li><a href="joint-training.html">Joint training</a></li>
+<li><a href="rehearsal-and-replay.html">Rehearsal and replay</a></li>
+<li><a href="elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li>
+<li><a href="learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li>
+</ul>
+<h2 id="added-by-claude">Added by Claude</h2>
+<p>Everything in this section is Claude's and does not come from the sources.</p>
+<ul>
+<li>Ibrahim et al. (2024) is cited from its abstract only. The paper itself has not been read: no copy of it was available.</li>
+<li>The Gwern essay has a section called "Continual Learning". It is not used here yet, because only a partial fetch of the page was available.</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:k17-3521">
+<p>Kirkpatrick et al. (2017), p. 3521. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>&#160;<a class="footnote-backref" href="#fnref:k17-3521" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:k17-3521" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:k17-3521" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:k17-3521" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:k17-3523">
+<p>Kirkpatrick et al. (2017), p. 3523. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>&#160;<a class="footnote-backref" href="#fnref:k17-3523" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:i24">
+<p>Ibrahim et al. (2024), abstract. <a href="https://arxiv.org/abs/2403.08763">arXiv:2403.08763</a>&#160;<a class="footnote-backref" href="#fnref:i24" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:i24" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:i24" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:lh-1">
+<p>Li and Hoiem (2018), p. 1. <a href="https://arxiv.org/pdf/1606.09282v3#page=1">arXiv:1606.09282v3, page 1</a>&#160;<a class="footnote-backref" href="#fnref:lh-1" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="../references.html#kirkpatrick2017">Kirkpatrick2017</a>: Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a></li>
+<li><a href="../references.html#ibrahim2024">Ibrahim2024</a>: Ibrahim et al. (2024), "Simple and Scalable Strategies to Continually Pre-train Large Language Models" (abstract only). <a href="https://arxiv.org/abs/2403.08763">arXiv:2403.08763</a></li>
+<li><a href="../references.html#lihoiem2018">LiHoiem2018</a>: Li and Hoiem (2018), "Learning without Forgetting". <a href="https://arxiv.org/abs/1606.09282v3">arXiv:1606.09282v3</a></li>
+</ul>
+<p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
+</main></div>
+<footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
+<script src="../search.js"></script></body></html>

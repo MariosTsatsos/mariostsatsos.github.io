@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-policy and off-policy learning - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
+<body data-root="../">
+<header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
+<div class="frame"><nav class="side">
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Entries</h3><ul><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
+</nav>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/on-policy-and-off-policy-learning.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/on-policy-and-off-policy-learning.md">History</a></div><h1 class="title">On-policy and off-policy learning</h1><div class="sub">From the CoLearning Wiki</div>
+<table class="infobox"><caption>On-policy and off-policy learning</caption>
+<tbody>
+<tr>
+<td><strong>Kind</strong></td>
+<td>Distinction between training regimes</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td>SFT (off-policy), RLVR (on-policy)&#8288;<sup id="fnref4:p26-1"><a class="footnote-ref" href="#fn:p26-1">1</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>Off-policy methods, such as supervised fine-tuning (SFT), learn from a fixed dataset or data-generating policy. On-policy methods, such as reinforcement learning with verifiable rewards (RLVR), train repeatedly on outputs sampled from the model being optimised.&#8288;<sup id="fnref:p26-1"><a class="footnote-ref" href="#fn:p26-1">1</a></sup></p>
+<div class="contents"><b>Contents</b><ul><li><a href="#in-distillation">In distillation</a></li><li><a href="#what-has-been-claimed-for-on-policy-training">What has been claimed for on-policy training</a></li><li><a href="#what-the-controlled-comparison-found">What the controlled comparison found</a></li><li><a href="#in-reinforcement-learning">In reinforcement learning</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<h2 id="in-distillation">In distillation</h2>
+<ul>
+<li>Off-policy distillation trains the student on fixed teacher-generated responses. On-policy distillation lets the student generate the trajectories and asks the teacher for token-level supervision along them.&#8288;<sup id="fnref:p26-3"><a class="footnote-ref" href="#fn:p26-3">2</a></sup> See <a href="knowledge-distillation.html">knowledge distillation</a>.</li>
+</ul>
+<h2 id="what-has-been-claimed-for-on-policy-training">What has been claimed for on-policy training</h2>
+<ul>
+<li>Reduced <a href="catastrophic-forgetting.html">catastrophic forgetting</a>, sparser parameter updates and improved generalisation.&#8288;<sup id="fnref2:p26-1"><a class="footnote-ref" href="#fn:p26-1">1</a></sup></li>
+<li>Piskorz et al. note that much of this evidence compares SFT with RLVR, or otherwise varies several aspects of the training recipe at once.&#8288;<sup id="fnref2:p26-3"><a class="footnote-ref" href="#fn:p26-3">2</a></sup></li>
+</ul>
+<h2 id="what-the-controlled-comparison-found">What the controlled comparison found</h2>
+<ul>
+<li>On-policy rollouts gave no consistent advantage in in-distribution performance, forgetting or update sparsity.&#8288;<sup id="fnref:p26-6"><a class="footnote-ref" href="#fn:p26-6">3</a></sup></li>
+<li>KL direction more clearly distinguished task performance, and learning rate largely governed forgetting and sparsity.&#8288;<sup id="fnref2:p26-6"><a class="footnote-ref" href="#fn:p26-6">3</a></sup></li>
+<li>On-policy data improved generalisation to harder variants of the Countdown arithmetic task under both KL directions, but the advantage did not reliably persist after subsequent RLVR.&#8288;<sup id="fnref3:p26-1"><a class="footnote-ref" href="#fn:p26-1">1</a></sup></li>
+</ul>
+<h2 id="in-reinforcement-learning">In reinforcement learning</h2>
+<ul>
+<li>RLVR methods learn only from a scalar outcome reward per attempt, which creates a credit-assignment bottleneck.&#8288;<sup id="fnref:h26-1"><a class="footnote-ref" href="#fn:h26-1">4</a></sup></li>
+<li>SDPO is an on-policy algorithm that performs reinforcement learning via self-distillation.&#8288;<sup id="fnref:h26-3"><a class="footnote-ref" href="#fn:h26-3">5</a></sup></li>
+<li>In the Atari agents of Kirkpatrick et al., action values are learned off-policy with an experience replay mechanism.&#8288;<sup id="fnref:k17-3524"><a class="footnote-ref" href="#fn:k17-3524">6</a></sup> See <a href="rehearsal-and-replay.html">rehearsal and replay</a>.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="knowledge-distillation.html">Knowledge distillation</a></li>
+<li><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></li>
+<li><a href="rehearsal-and-replay.html">Rehearsal and replay</a></li>
+</ul>
+<h2 id="added-by-claude">Added by Claude</h2>
+<p>Everything in this section is Claude's and does not come from the sources.</p>
+<ul>
+<li><strong>Policy:</strong> the rule by which a model chooses its next output or action.</li>
+<li><strong>Rollout:</strong> an output sequence generated by a policy.</li>
+<li>A web article by Bhattacharyya on this topic is on the reading list. It has not been read.</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:p26-1">
+<p>Piskorz et al. (2026), p. 1. <a href="https://arxiv.org/pdf/2609.35259v1#page=1">arXiv:2609.35259v1, page 1</a>&#160;<a class="footnote-backref" href="#fnref:p26-1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:p26-1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:p26-1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:p26-1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p26-3">
+<p>Piskorz et al. (2026), p. 3. <a href="https://arxiv.org/pdf/2609.35259v1#page=3">arXiv:2609.35259v1, page 3</a>&#160;<a class="footnote-backref" href="#fnref:p26-3" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:p26-3" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:p26-6">
+<p>Piskorz et al. (2026), p. 6. <a href="https://arxiv.org/pdf/2609.35259v1#page=6">arXiv:2609.35259v1, page 6</a>&#160;<a class="footnote-backref" href="#fnref:p26-6" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:p26-6" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:h26-1">
+<p>Hübotter et al. (2026), p. 1. <a href="https://arxiv.org/pdf/2601.20802v2#page=1">arXiv:2601.20802v2, page 1</a>&#160;<a class="footnote-backref" href="#fnref:h26-1" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:h26-3">
+<p>Hübotter et al. (2026), p. 3. <a href="https://arxiv.org/pdf/2601.20802v2#page=3">arXiv:2601.20802v2, page 3</a>&#160;<a class="footnote-backref" href="#fnref:h26-3" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:k17-3524">
+<p>Kirkpatrick et al. (2017), p. 3524. <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a>&#160;<a class="footnote-backref" href="#fnref:k17-3524" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="../references.html#piskorz2026">Piskorz2026</a>: Piskorz et al. (2026), "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics". <a href="https://arxiv.org/abs/2609.35259v1">arXiv:2609.35259v1</a></li>
+<li><a href="../references.html#hubotter2026">Hubotter2026</a>: Hübotter et al. (2026), "Reinforcement Learning via Self-Distillation". <a href="https://arxiv.org/abs/2601.20802v2">arXiv:2601.20802v2</a></li>
+<li><a href="../references.html#kirkpatrick2017">Kirkpatrick2017</a>: Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". <a href="https://doi.org/10.1073/pnas.1611835114">doi:10.1073/pnas.1611835114</a></li>
+</ul>
+<p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
+</main></div>
+<footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
+<script src="../search.js"></script></body></html>
