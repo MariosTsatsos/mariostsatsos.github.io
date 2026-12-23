@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rehearsal and replay - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
-<body data-root="../">
+<body data-root="../" data-slug="rehearsal-and-replay">
 <header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
 <div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
 <div class="frame"><nav class="side">
-<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
-<h3>Entries</h3><ul><li><a href="../concepts/active-learning.html">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../index.html#map">Map</a></li><li><a href="../study.html">Flashcards</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Your progress</h3><div id="pmini" class="pmini"></div>
+<h3>Entries</h3><ul id="side-entries"><li><a href="../concepts/active-learning.html" data-s="active-learning">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html" data-s="catastrophic-forgetting">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html" data-s="continual-learning">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html" data-s="cooperative-inverse-reinforcement-learning">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html" data-s="dynamic-evaluation">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html" data-s="elastic-weight-consolidation">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html" data-s="fine-tuning-versus-in-context-learning">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html" data-s="guardian-angel">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html" data-s="joint-training">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html" data-s="knowledge-distillation">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html" data-s="learning-without-forgetting">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html" data-s="machine-unlearning">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html" data-s="on-policy-and-off-policy-learning">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html" data-s="over-parameterisation">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html" data-s="rehearsal-and-replay">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html" data-s="stability-plasticity-dilemma">Stability-plasticity dilemma</a></li></ul>
 <h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
 </nav>
-<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/rehearsal-and-replay.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/rehearsal-and-replay.md">History</a></div><h1 class="title">Rehearsal and replay</h1><div class="sub">From the CoLearning Wiki</div>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/rehearsal-and-replay.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/rehearsal-and-replay.md">History</a></div><h1 class="title">Rehearsal and replay</h1><div class="sub">From the CoLearning Wiki <button id="mark-read" class="btn" type="button">Mark as read</button></div>
 <table class="infobox"><caption>Rehearsal and replay</caption>
 <tbody>
 <tr>
@@ -31,7 +32,7 @@
 </tbody>
 </table>
 <p>Rehearsal means that, when new information is added, the network is also retrained on some of the previously learned information. Robins (1995) described it as a way to prevent <a href="catastrophic-forgetting.html">catastrophic forgetting</a>.&#8288;<sup id="fnref:w-rehearsal"><a class="footnote-ref" href="#fn:w-rehearsal">1</a></sup></p>
-<div class="contents"><b>Contents</b><ul><li><a href="#details">Details</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<div class="contents"><b>Contents</b><ul><li><a href="#details">Details</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
 <h2 id="details">Details</h2>
 <ul>
 <li><strong>Pseudo-rehearsal.</strong> Previously learned information may not be available for retraining. The network is then retrained on representations of the earlier data instead of the data themselves.&#8288;<sup id="fnref2:w-rehearsal"><a class="footnote-ref" href="#fn:w-rehearsal">1</a></sup></li>
@@ -42,6 +43,9 @@
 <li><strong>Large language models.</strong> Ibrahim et al. report that replay of previous data, combined with learning rate re-warming and re-decaying, is sufficient to match full re-training from scratch.&#8288;<sup id="fnref:i24"><a class="footnote-ref" href="#fn:i24">4</a></sup></li>
 <li><strong>With large models.</strong> Gwern argues that a small amount of replay, together with overparameterised models, largely solves catastrophic forgetting.&#8288;<sup id="fnref:ga-catastrophic-forgetting"><a class="footnote-ref" href="#fn:ga-catastrophic-forgetting">5</a></sup></li>
 </ul>
+<h2 id="quiz">Quiz</h2>
+<div class="cards" data-slug="rehearsal-and-replay"><details class="card" data-i="0"><summary>What is rehearsal?</summary><div class="ans">Retraining the network on some previously learned information when new information is added.</div></details><details class="card" data-i="1"><summary>What is generative replay?</summary><div class="ans">Rehearsal in which deep generative models produce the pseudo-data.</div></details><details class="card" data-i="2"><summary>Why do Kirkpatrick et al. call replay impractical for many tasks?</summary><div class="ans">The stored memories grow in proportion to the number of tasks.</div></details></div><p class="small">Questions written by Claude from the statements above. Your answers are saved in this browser only.</p>
+
 <h2 id="see-also">See also</h2>
 <ul>
 <li><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></li>
@@ -88,4 +92,4 @@
 <p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
 </main></div>
 <footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
-<script src="../search.js"></script></body></html>
+<script src="../data.js"></script><script src="../app.js"></script></body></html>

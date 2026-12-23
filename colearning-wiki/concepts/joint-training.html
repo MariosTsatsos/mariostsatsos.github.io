@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joint training - CoLearning Wiki</title><link rel="stylesheet" href="../style.css"></head>
-<body data-root="../">
+<body data-root="../" data-slug="joint-training">
 <header class="top"><a class="brand" href="../index.html"><span class="mark">CW</span><span class="name">CoLearning Wiki</span></a>
 <div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
 <div class="frame"><nav class="side">
-<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../references.html">References</a></li></ul>
-<h3>Entries</h3><ul><li><a href="../concepts/active-learning.html">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html">Stability-plasticity dilemma</a></li></ul>
+<h3>Navigation</h3><ul><li><a href="../index.html">Main page</a></li><li><a href="../index.html#map">Map</a></li><li><a href="../study.html">Flashcards</a></li><li><a href="../references.html">References</a></li></ul>
+<h3>Your progress</h3><div id="pmini" class="pmini"></div>
+<h3>Entries</h3><ul id="side-entries"><li><a href="../concepts/active-learning.html" data-s="active-learning">Active learning</a></li><li><a href="../concepts/catastrophic-forgetting.html" data-s="catastrophic-forgetting">Catastrophic forgetting</a></li><li><a href="../concepts/continual-learning.html" data-s="continual-learning">Continual learning</a></li><li><a href="../concepts/cooperative-inverse-reinforcement-learning.html" data-s="cooperative-inverse-reinforcement-learning">Cooperative inverse reinforcement learning</a></li><li><a href="../concepts/dynamic-evaluation.html" data-s="dynamic-evaluation">Dynamic evaluation</a></li><li><a href="../concepts/elastic-weight-consolidation.html" data-s="elastic-weight-consolidation">Elastic weight consolidation (EWC)</a></li><li><a href="../concepts/fine-tuning-versus-in-context-learning.html" data-s="fine-tuning-versus-in-context-learning">Fine-tuning versus in-context learning</a></li><li><a href="../concepts/guardian-angel.html" data-s="guardian-angel">Guardian angel (personalised language model)</a></li><li><a href="../concepts/joint-training.html" data-s="joint-training">Joint training</a></li><li><a href="../concepts/knowledge-distillation.html" data-s="knowledge-distillation">Knowledge distillation</a></li><li><a href="../concepts/learning-without-forgetting.html" data-s="learning-without-forgetting">Learning without Forgetting (LwF)</a></li><li><a href="../concepts/machine-unlearning.html" data-s="machine-unlearning">Machine unlearning</a></li><li><a href="../concepts/on-policy-and-off-policy-learning.html" data-s="on-policy-and-off-policy-learning">On-policy and off-policy learning</a></li><li><a href="../concepts/over-parameterisation.html" data-s="over-parameterisation">Over-parameterisation</a></li><li><a href="../concepts/rehearsal-and-replay.html" data-s="rehearsal-and-replay">Rehearsal and replay</a></li><li><a href="../concepts/stability-plasticity-dilemma.html" data-s="stability-plasticity-dilemma">Stability-plasticity dilemma</a></li></ul>
 <h3>Contribute</h3><ul><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki">Repository on GitHub</a></li><li><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/new/main/concepts">Add an entry</a></li></ul>
 </nav>
-<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/joint-training.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/joint-training.md">History</a></div><h1 class="title">Joint training</h1><div class="sub">From the CoLearning Wiki</div>
+<main><div class="tabs"><span>Article</span><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/edit/main/concepts/joint-training.md">Edit</a><a href="https://github.com/MariosTsatsos/CoLearning-Wiki/commits/main/concepts/joint-training.md">History</a></div><h1 class="title">Joint training</h1><div class="sub">From the CoLearning Wiki <button id="mark-read" class="btn" type="button">Mark as read</button></div>
 <table class="infobox"><caption>Joint training</caption>
 <tbody>
 <tr>
@@ -27,7 +28,7 @@
 </tbody>
 </table>
 <p>In joint training, all parameters are optimised together on the data of all tasks, for example by interleaving samples from each task.&#8288;<sup id="fnref:lh-1"><a class="footnote-ref" href="#fn:lh-1">2</a></sup> Forgetting does not occur, because the weights can be jointly optimised for performance on all tasks.&#8288;<sup id="fnref:k17-3521"><a class="footnote-ref" href="#fn:k17-3521">3</a></sup></p>
-<div class="contents"><b>Contents</b><ul><li><a href="#details">Details</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
+<div class="contents"><b>Contents</b><ul><li><a href="#details">Details</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#see-also">See also</a></li><li><a href="#added-by-claude">Added by Claude</a></li><li><a href="#references">References</a></li><li><a href="#sources">Sources</a></li></ul></div>
 <h2 id="details">Details</h2>
 <ul>
 <li><strong>Reference point.</strong> Li and Hoiem treat its performance as an upper bound on what their method, <a href="learning-without-forgetting.html">Learning without Forgetting (LwF)</a>, can achieve.&#8288;<sup id="fnref2:lh-1"><a class="footnote-ref" href="#fn:lh-1">2</a></sup></li>
@@ -36,6 +37,9 @@
 <li><strong>Tasks that arrive in sequence.</strong> Multitask learning can then be used only if the data are recorded by an episodic memory system and replayed to the network during training.&#8288;<sup id="fnref2:k17-3521"><a class="footnote-ref" href="#fn:k17-3521">3</a></sup> See <a href="rehearsal-and-replay.html">rehearsal and replay</a>.</li>
 <li><strong>Large language models.</strong> Full re-training from scratch on all available data is the baseline that the continual pre-training of Ibrahim et al. is measured against.&#8288;<sup id="fnref:i24"><a class="footnote-ref" href="#fn:i24">4</a></sup></li>
 </ul>
+<h2 id="quiz">Quiz</h2>
+<div class="cards" data-slug="joint-training"><details class="card" data-i="0"><summary>What is joint training?</summary><div class="ans">Optimising all parameters together on the data of all tasks, for example by interleaving samples.</div></details><details class="card" data-i="1"><summary>Why is it not always possible?</summary><div class="ans">It needs the training data of the earlier tasks, which may be unavailable.</div></details></div><p class="small">Questions written by Claude from the statements above. Your answers are saved in this browser only.</p>
+
 <h2 id="see-also">See also</h2>
 <ul>
 <li><a href="catastrophic-forgetting.html">Catastrophic forgetting</a></li>
@@ -76,4 +80,4 @@
 <p>Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.</p>
 </main></div>
 <footer>Built on 2026-12-23 from the <a href="https://github.com/MariosTsatsos/CoLearning-Wiki">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
-<script src="../search.js"></script></body></html>
+<script src="../data.js"></script><script src="../app.js"></script></body></html>
