@@ -6,8 +6,8 @@
     <path d="M40.46 2.52 L33.96 20.37 L50.36 16.24 Z" fill="#1e7a46" stroke="#1e7a46" stroke-width="1.5" stroke-linejoin="round"/>
     <g fill="#d62828"><circle cx="27.74" cy="57.97" r="2.4"/><circle cx="7.81" cy="45.27" r="2.4"/></g>
     <circle cx="44.43" cy="52.39" r="7.2" fill="#d62828"/>
-    <path d="M7.50 22.60 L17.90 53.00 L27.50 32.20 L37.10 53.00 L47.50 22.60" fill="none" stroke="#fff" stroke-width="9.4" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M7.50 22.60 L17.90 53.00 L27.50 32.20 L37.10 53.00 L47.50 22.60" fill="none" stroke="#c62828" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M7.50 22.60 L17.90 53.00 L27.50 32.20 L37.10 53.00 L47.50 22.60" fill="none" stroke="#fff" stroke-width="11.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M7.50 22.60 L17.90 53.00 L27.50 32.20 L37.10 53.00 L47.50 22.60" fill="none" stroke="#c62828" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
   <g transform="translate(18.24 19.58) rotate(-24) scale(0.9)">
     <path d="M-10 -2.5 Q-6 -19 8 -18 Q16 -17 19 -6 L10 -2.5 Z" fill="#d62828"/>
