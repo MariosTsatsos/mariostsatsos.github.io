@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CoLearning Wiki">
-  <!-- CoLearning Wiki logo. Original drawing, three shapes only so that it stays clear at 16 pixels:
-       a tile, a C that is an open loop (learning that keeps going), and a node at its end (as on the map view). -->
-  <rect width="64" height="64" rx="14" fill="#1a56b0"/>
-  <path d="M45.79 43.57 A18 18 0 1 1 45.79 20.43" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/>
-  <circle cx="45.79" cy="43.57" r="7.5" fill="#ffb224"/>
+  <!-- CoLearning Wiki logo. Original drawing: a C that is an open loop ending in an arrowhead (learning that keeps going),
+       starting from a node (as on the map view), around a W. The white disc keeps it readable on dark browser tabs. -->
+  <circle cx="32" cy="32" r="32" fill="#fff"/>
+  <path d="M47.1 50 A23.5 23.5 0 1 1 43.75 11.65" fill="none" stroke="#1a56b0" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M47.75 4.72 L39.75 18.58 L53.71 17.4 Z" fill="#1a56b0" stroke="#1a56b0" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M19.5 23 L26 42 L32 29 L38 42 L44.5 23" fill="none" stroke="#202122" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="47.1" cy="50" r="5.8" fill="#2e8b57" stroke="#fff" stroke-width="1.6"/>
 </svg>
