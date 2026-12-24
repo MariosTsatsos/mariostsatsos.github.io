@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CoLearning Wiki">
-  <!-- CoLearning Wiki logo. Original drawing: a C that is an open loop ending in an arrowhead (learning that keeps going),
-       starting from a node (as on the map view), around a W. The white disc keeps it readable on dark browser tabs. -->
+  <!-- CoLearning Wiki logo. Original drawing: a large W centred in a C that is an open loop ending in an arrowhead
+       (learning that keeps going) and starting from a node (as on the map view).
+       The white disc keeps it readable on dark browser tabs. -->
   <circle cx="32" cy="32" r="32" fill="#fff"/>
-  <path d="M47.1 50 A23.5 23.5 0 1 1 43.75 11.65" fill="none" stroke="#1a56b0" stroke-width="7.5" stroke-linecap="round"/>
-  <path d="M47.75 4.72 L39.75 18.58 L53.71 17.4 Z" fill="#1a56b0" stroke="#1a56b0" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M19.5 23 L26 42 L32 29 L38 42 L44.5 23" fill="none" stroke="#202122" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="47.1" cy="50" r="5.8" fill="#2e8b57" stroke="#fff" stroke-width="1.6"/>
+  <path d="M48.19 53.59 A26.75 26.75 0 1 1 40.15 7.96" fill="none" stroke="#1a56b0" stroke-width="7.0" stroke-linecap="round"/>
+  <path d="M42.17 2.42 L38.13 13.51 L49.55 11.38 Z" fill="#1a56b0" stroke="#1a56b0" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="48.19" cy="53.59" r="4.70" fill="#2e8b57"/>
+  <path d="M10.38 17.43 L21.10 48.78 L31.00 27.33 L40.90 48.78 L51.62 17.43" fill="none" stroke="#202122" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>
