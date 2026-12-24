@@ -1,7 +1,7 @@
 /* CoLearning Wiki: reading progress, flashcards, map view and search.
    Everything is saved in this browser only (localStorage). Nothing is sent anywhere.
    Sections: 1 settings, 2 storage, 3 numbers, 4 progress boxes, 5 entry page,
-             6 flashcards, 7 main page, 8 study page, 9 search and reset */
+             6 flashcards, 7 main page, 8 study page, 9 search and reset, 10 Christmas logo */
 (function () {
   'use strict';
 
@@ -9,6 +9,8 @@
   var POINTS_READ = 10;   // points for an entry marked as read
   var POINTS_CARD = 2;    // points for a flashcard marked "Knew it"
   var LEVELS = 5;         // levels are equal steps between no points and all points
+  var XMAS_FROM = [12, 1]; // month and day on which the Christmas logo starts
+  var XMAS_TO = [1, 6];    // month and day of its last day
   var root = document.body.getAttribute('data-root') || '';
   var slug = document.body.getAttribute('data-slug') || '';
   var D = window.CW || {entries: []};
@@ -218,5 +220,21 @@
     location.reload();
   });
 
-  setupSearch(); setupEntry(); setupCards(); setupMain(); setupStudy(); renderProgress();
+  // ---- 10. Christmas logo: between XMAS_FROM and XMAS_TO the header logo and the browser tab icon change
+  function inSeason(d) {
+    var n = (d.getMonth() + 1) * 100 + d.getDate();   // 24 December becomes 1224
+    var from = XMAS_FROM[0] * 100 + XMAS_FROM[1], to = XMAS_TO[0] * 100 + XMAS_TO[1];
+    return from <= to ? (n >= from && n <= to) : (n >= from || n <= to);   // the second form covers a season that runs over New Year
+  }
+  function setupLogo() {
+    if (!inSeason(new Date())) return;
+    var swap = {'logo': ['src', 'logo-xmas.svg'], 'icon-svg': ['href', 'logo-xmas.svg'],
+                'icon-ico': ['href', 'favicon-xmas.ico'], 'icon-touch': ['href', 'icon-xmas-180.png']};
+    Object.keys(swap).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute(swap[id][0], root + swap[id][1]);
+    });
+  }
+
+  setupLogo(); setupSearch(); setupEntry(); setupCards(); setupMain(); setupStudy(); renderProgress();
 })();
